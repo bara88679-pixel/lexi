@@ -237,8 +237,7 @@ async function check(){const w=T.wr[T.wi],s=document.getElementById("ta").value.
   }else{ // fallback: stricter offline heuristic (cannot verify meaning)
     const k=s.toLowerCase().match(/[a-z]+/g)||[];
     if(k.length<3||new Set(k).size<k.length-1){bad("Write a complete, meaningful sentence (3+ words) that shows what the word means.");return}
-    if(window.claude){bad("Couldn’t check your sentence right now. Please try again in a moment.");return}
-    show("good","Accepted ✓")}
+    bad("Couldn’t check your sentence right now (the free AI limit may be reached). Wait a minute and try again.");return}
   setTimeout(()=>{T.wi++;if(T.wi>=3)finish();else render()},1300)}
 function finish(){const d=today(),l=S.done[S.done.length-1];
   S.streak=l&&l.day===d-1?S.streak+1:1;
