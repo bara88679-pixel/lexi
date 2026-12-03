@@ -295,6 +295,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&setOn)closeSet()});
 // Dev tools: open with #dev in the URL or press Shift+D
 let devOn=location.hash==="#dev";
 addEventListener("keydown",e=>{if(e.shiftKey&&e.key==="D"&&!/TEXTAREA/.test(e.target.tagName)){devOn=!devOn;devPanel()}});
-function devPanel(){document.getElementById("dev").innerHTML=devOn?`<div class="dev"><b>Dev tools</b> · simulated day offset: +${S.off}<div class="row" style="margin-top:10px"><button class="ico" onclick="S.off++;render()">⏩ Advance 1 day</button><button class="ico" onclick="if(confirm('Reset all progress?')){S=def();T=R=null;go('home')}">Reset all</button></div></div>`:""}
+async function testAI(){const o=document.getElementById("dt");o.textContent="Testing…";try{const sm=window.claude?await claude.use("sample"):SM;const r=await sm.json('Return JSON only: {"ok":true,"word":"hello"}',{modelTier:"quick"});o.textContent="✓ AI works: "+JSON.stringify(r)}catch(e){o.textContent="✗ AI failed ("+((e&&e.message)||e)+")"}}
+function devPanel(){document.getElementById("dev").innerHTML=devOn?`<div class="dev"><b>Dev tools</b> · simulated day offset: +${S.off}<div class="row" style="margin-top:10px"><button class="ico" onclick="S.off++;render()">⏩ Advance 1 day</button><button class="ico" onclick="testAI()">🧪 Test AI</button><span id="dt" style="font-size:12px;align-self:center"></span><button class="ico" onclick="if(confirm('Reset all progress?')){S=def();T=R=null;go('home')}">Reset all</button></div></div>`:""}
 render();
 </script></body></html>
