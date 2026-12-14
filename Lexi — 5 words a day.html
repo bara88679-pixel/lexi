@@ -1,0 +1,2334 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lexi — 5 words a day</title>
+<meta name="claude:search" content="A daily English vocabulary trainer for Arabic speakers preparing for IELTS. Learn 5 words or phrases a day with US pronunciation (IPA and audio) and Arabic meanings, then pass a three-part test built from every word. Spaced-repetition review, streaks and a word bank, like a flashcard app such as Anki or Duolingo.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600&family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF9F6;--card:#fff;--ink:#18181B;--mut:#71717A;--line:#E7E5DF;--ok:#0F766E;--okbg:#E6F2EF;--acc:#D97706;--bad:#E11D48;--badbg:#FCE9ED;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--card:#1E1E1C;--ink:#F4F2EC;--mut:#A1A19A;--line:#33332F;--ok:#34D3B8;--okbg:#17302B;--acc:#F59E0B;--bad:#FB7185;--badbg:#3A1A22}}
+:root[data-theme="dark"]{--bg:#141413;--card:#1E1E1C;--ink:#F4F2EC;--mut:#A1A19A;--line:#33332F;--ok:#34D3B8;--okbg:#17302B;--acc:#F59E0B;--bad:#FB7185;--badbg:#3A1A22}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100%}
+main{max-width:640px;margin:0 auto;padding:20px 18px 60px}
+h1,h2,.serif{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.logo{font-size:24px;cursor:default}.logo i{color:var(--acc);font-style:normal}
+nav{display:flex;gap:4px;background:var(--line);padding:4px;border-radius:12px;margin-bottom:20px}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:8px;border-radius:9px;font:500 14px Inter;cursor:pointer;transition:.2s}
+nav button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0001}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.stat b{display:block;font:600 22px Fraunces,serif}.stat span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 24px;box-shadow:0 8px 30px #0000000a}
+.in{animation:in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px) rotateX(8deg)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes ring{from{stroke-dashoffset:339}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+.shake{animation:shake .4s}
+.btn{border:0;border-radius:12px;padding:13px 22px;font:600 15px Inter;cursor:pointer;background:var(--ink);color:var(--bg);transition:.2s}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}.btn.ok{background:var(--ok);color:#fff}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.mut{color:var(--mut);font-size:14px}.tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;background:var(--okbg);color:var(--ok);font-weight:500}
+.word{font-size:44px;line-height:1.1;margin:10px 0 6px}
+.ipa{color:var(--mut);font-size:17px}
+.ico{border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:5px 12px;font:500 13px Inter;cursor:pointer}.ico:hover{border-color:var(--ok);color:var(--ok)}
+.def{font-size:19px;margin:18px 0 12px}.ar{direction:rtl;unicode-bidi:isolate;font-family:Cairo,'Segoe UI',Tahoma,sans-serif;font-weight:600;line-height:1.3;color:var(--ok);background:var(--okbg);padding:2px 12px;border-radius:10px;font-size:19px;margin:0 0 12px;display:inline-block}
+.ex{border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:8px 0;color:var(--ink)}
+.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:9px;background:var(--line);transition:.3s}.dots i.on{background:var(--acc);width:22px}.dots i.s{background:var(--ok)}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden}.bar div{height:100%;background:var(--ok);transition:width .6s}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 16px Inter;cursor:pointer;transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--ok)}.opt.good{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.q{font:500 22px/1.4 Fraunces,serif;margin:14px 0}
+textarea{width:100%;min-height:90px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter;resize:vertical}
+.fb{margin-top:12px;padding:10px 14px;border-radius:10px;font-size:14px}.fb.good{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}
+.lock{background:var(--okbg);color:var(--ok);padding:10px 14px;border-radius:12px;font-size:14px;margin-top:14px}
+.center{text-align:center}.pop{animation:pop .6s both}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+.dev{margin-top:30px;padding:14px;border:1px dashed var(--acc);border-radius:12px;font-size:13px}
+.sw{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut);cursor:pointer}
+@media(max-width:480px){.word{font-size:36px}.card{padding:22px 18px}}
+.gear{border:0;background:none;color:var(--mut);cursor:pointer;padding:6px;border-radius:99px;display:flex}.gear:hover{color:var(--ink)}
+.ov{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.sheet{background:var(--card);color:var(--ink);width:100%;max-width:480px;max-height:100%;overflow:auto;border-radius:22px;padding:20px;border:1px solid var(--line)}
+.sheet h3{font:600 13px Inter;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:20px 0 8px}
+.ti{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:18px Inter}
+.stat.fire{position:relative;border-color:#F59E0B;background:color-mix(in srgb,#F97316 13%,var(--card));animation:glow 1.6s ease-in-out infinite alternate}
+.stat.fire span{color:#EA580C}
+@keyframes glow{from{box-shadow:0 0 0 1px #F59E0B55,0 0 12px #F59E0B55}to{box-shadow:0 0 0 1px #F59E0B99,0 0 28px #F97316aa}}
+.flame{display:inline-block;transform-origin:50% 90%;animation:flick .9s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px #F97316)}
+@keyframes flick{0%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.12,1.22) rotate(3deg)}100%{transform:scale(.96,1.08) rotate(-2deg)}}
+.ember{position:absolute;bottom:55%;left:50%;width:4px;height:4px;border-radius:9px;background:#FBBF24;opacity:0;animation:rise 1.8s ease-out infinite}
+@keyframes rise{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),-36px) scale(.3)}}
+.fx{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000b;color:#fff;text-align:center;padding:20px;animation:fxin .35s both;cursor:pointer}
+.fx .big{font-size:120px;line-height:1;animation:flick .7s ease-in-out infinite alternate,pop .7s both;filter:drop-shadow(0 0 28px #F97316)}
+.fx h2{font-size:30px;margin:14px 0 4px;color:#FBBF24}.fx p{margin:0;opacity:.85}
+.fx .p{position:absolute;left:50%;top:52%;width:7px;height:7px;border-radius:9px;background:#FBBF24;animation:burst 1.6s ease-out forwards}
+@keyframes burst{from{opacity:1;transform:translate(0,0)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+@keyframes fxin{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.ver{font:600 11px/1 system-ui,sans-serif;color:var(--mut);margin-left:8px;letter-spacing:.04em;vertical-align:middle}
+</style></head><body><main>
+<header><div class="logo serif" id="logo">Lexi<i>.</i><span class="ver" id="ver">v2 · 14 Dec</span></div><button class="gear" aria-label="Settings" onclick="openSet()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<div class="stats" id="stats"></div><nav id="nav"></nav><div id="app"></div><div id="dev"></div><div id="set"></div>
+</main>
+<script>
+// [word, IPA, pos, English definition, Arabic, example 1, example 2 (used for the blank)]
+const LV={
+B2:[[["inevitable","/ɪˈnɛvətəbəl/","adjective","certain to happen and impossible to avoid","حتمي","Some delay was inevitable after the storm.","Change is inevitable in any career."],
+["reluctant","/rɪˈlʌktənt/","adjective","unwilling and hesitant","متردد","He was reluctant to share his opinion.","She felt reluctant about moving abroad."],
+["substantial","/səbˈstænʃəl/","adjective","large in amount or importance","كبير / جوهري","They made a substantial profit this year.","There is substantial evidence for the theory."],
+["consequence","/ˈkɑnsəkwəns/","noun","a result of an action","عاقبة","Every decision has a consequence.","You must accept the consequence of your choice."],
+["perspective","/pɚˈspɛktɪv/","noun","a particular way of thinking about something","منظور","Travel gives you a new perspective on life.","Try to see it from my perspective."]],
+[["controversial","/ˌkɑntrəˈvɝʃəl/","adjective","causing public disagreement","مثير للجدل","It was a controversial decision.","The topic is too controversial to discuss here."],
+["ambiguous","/æmˈbɪɡjuəs/","adjective","having more than one possible meaning","غامض","The instructions were ambiguous.","Her answer was deliberately ambiguous."],
+["reinforce","/ˌriɪnˈfɔrs/","verb","to make something stronger","يعزّز","Examples reinforce the main idea.","Regular review will reinforce your memory."],
+["compelling","/kəmˈpɛlɪŋ/","adjective","very convincing or interesting","مقنع","She made a compelling argument.","The film tells a compelling story."],
+["sustain","/səˈsteɪn/","verb","to keep something going over time","يحافظ على","It is hard to sustain motivation for months.","The economy cannot sustain such growth."]],
+[["adequate","/ˈædəkwət/","adjective","enough in quality or amount for a purpose","كافٍ","The room was small but adequate.","We don’t have adequate time to finish."],
+["implement","/ˈɪmpləmənt/","verb","to put a plan or system into action","ينفّذ","The company will implement the new policy in May.","It took a year to implement the changes."],
+["emerge","/ɪˈmɝdʒ/","verb","to come out or become known","يظهر","New problems emerge as the project grows.","The truth began to emerge after the investigation."],
+["considerable","/kənˈsɪdɚəbəl/","adjective","fairly large in amount or importance","كبير / ملحوظ","He spent a considerable amount of time on it.","There was considerable interest in the offer."],
+["undermine","/ˈʌndɚˌmaɪn/","verb","to weaken something gradually","يقوّض","Constant criticism can undermine your confidence.","Rumors will undermine trust in the team."]],
+[["meticulous","/məˈtɪkjələs/","adjective","very careful and paying attention to every detail","دقيق / مدقّق","She is meticulous about checking every figure.","He kept meticulous records of every expense."],
+["scrutinize","/ˈskrutəˌnaɪz/","verb","to examine something very carefully","يدقّق في","Auditors scrutinize every transaction.","Journalists will scrutinize the minister’s claims."],
+["plausible","/ˈplɔzəbəl/","adjective","seeming likely to be true or reasonable","معقول / محتمل","That sounds like a plausible explanation.","He gave a plausible excuse for being late."],
+["mitigate","/ˈmɪtəˌɡeɪt/","verb","to make something less harmful or severe","يخفّف","Planting trees can mitigate the effects of heat.","We took steps to mitigate the risk."],
+["resilient","/rɪˈzɪljənt/","adjective","able to recover quickly after difficulties","مرن / قادر على التعافي","Children are often more resilient than we think.","A resilient economy recovers fast after a crisis."]],
+[["coherent","/koʊˈhɪrənt/","adjective","logical and well organised, easy to understand","متماسك / مترابط","She gave a coherent summary of the report.","The plan is not coherent; the steps contradict each other."],
+["tangible","/ˈtændʒəbəl/","adjective","real and clear enough to be seen or measured","ملموس","We need tangible results, not promises.","There is no tangible evidence yet."],
+["exacerbate","/ɪɡˈzæsɚˌbeɪt/","verb","to make a problem worse","يفاقم","Stress can exacerbate health problems.","Raising prices will only exacerbate the situation."],
+["pragmatic","/præɡˈmætɪk/","adjective","dealing with things in a practical, realistic way","عملي / واقعي","He took a pragmatic approach to the problem.","Be pragmatic: we simply don’t have the budget."],
+["advocate","/ˈædvəkət/","verb","to publicly support an idea or plan","يناصر / يدعو إلى","She advocates for better public transport.","Many doctors advocate a balanced diet."]],
+[["nuance","/ˈnuɑns/","noun","a small difference in meaning or tone","فارق دقيق","The translation lost some of the nuance.","He explained the nuance between the two words."],
+["inherent","/ɪnˈhɪrənt/","adjective","existing as a natural, permanent part of something","متأصّل / ملازم","Risk is inherent in any business.","There are inherent limits to this method."],
+["fluctuate","/ˈflʌktʃəˌweɪt/","verb","to change often, going up and down","يتذبذب","Prices fluctuate throughout the year.","His mood tends to fluctuate."],
+["legitimate","/ləˈdʒɪtəmət/","adjective","fair and reasonable, or allowed by law","مشروع / وجيه","That is a legitimate concern.","She runs a legitimate business."],
+["deteriorate","/dɪˈtɪriɚˌeɪt/","verb","to become worse over time","يتدهور","His health began to deteriorate last winter.","The weather will deteriorate by evening."]],
+[["elaborate","/ɪˈlæbrət/","verb","to give more details about something","يوضّح بالتفصيل","Could you elaborate on that point?","Please elaborate on your plan."],
+["subtle","/ˈsʌtəl/","adjective","small and not obvious, but important","دقيق / خفي","There is a subtle difference between the two.","She gave a subtle hint."],
+["comprehensive","/ˌkɑmpriˈhɛnsɪv/","adjective","including everything that is needed","شامل","The report gives a comprehensive overview.","We offer a comprehensive training programme."],
+["negotiate","/nəˈɡoʊʃiˌeɪt/","verb","to discuss something to reach an agreement","يتفاوض","They will negotiate the price tomorrow.","It is hard to negotiate with him."],
+["obstacle","/ˈɑbstəkəl/","noun","something that blocks your way or makes progress difficult","عقبة","Lack of money is the main obstacle.","She overcame every obstacle."]],
+[["contemplate","/ˈkɑntəmˌpleɪt/","verb","to think about something seriously for a long time","يتأمل / يفكر مليًا","He began to contemplate a career change.","I often contemplate the future."],
+["versatile","/ˈvɝsətəl/","adjective","able to do many different things","متعدد الاستخدامات","A versatile tool can do many jobs.","She is a versatile actor."],
+["abundant","/əˈbʌndənt/","adjective","existing in large amounts","وفير","Fresh water is abundant in this region.","Food was abundant at the festival."],
+["hinder","/ˈhɪndɚ/","verb","to make it harder for something to happen","يعرقل","Heavy rain will hinder our progress.","Noise can hinder your concentration."],
+["preliminary","/prɪˈlɪməˌnɛri/","adjective","coming before the main part, as a first step","أولي","The preliminary results look promising.","We held a preliminary meeting."]],
+[["skeptical","/ˈskɛptəkəl/","adjective","doubting that something is true or useful","متشكك","I am skeptical about the claim.","He gave a skeptical look."],
+["diminish","/dɪˈmɪnɪʃ/","verb","to become or make something smaller or weaker","يتضاءل","The pain will diminish over time.","Her interest began to diminish."],
+["conform","/kənˈfɔrm/","verb","to follow rules or accepted standards","يمتثل","All buildings must conform to safety rules.","He refused to conform to the dress code."],
+["spontaneous","/spɑnˈteɪniəs/","adjective","done naturally, without planning","عفوي","It was a spontaneous decision.","She gave a spontaneous laugh."],
+["prevalent","/ˈprɛvələnt/","adjective","common or widespread at a particular time or place","شائع / منتشر","Colds are prevalent in winter.","This belief is still prevalent today."]],
+[["acknowledge","/ækˈnɑlɪdʒ/","verb","to accept that something is true or exists","يعترف بـ","She will acknowledge her mistake.","He refused to acknowledge the problem."],
+["deliberate","/dɪˈlɪbɚət/","adjective","done on purpose, not by accident","متعمّد","It was a deliberate choice.","The damage was deliberate."],
+["vulnerable","/ˈvʌlnɚəbəl/","adjective","easily hurt or attacked","ضعيف / عرضة للخطر","Young animals are vulnerable to attack.","He felt vulnerable alone in the city."],
+["constraint","/kənˈstreɪnt/","noun","something that limits what you can do","قيد","Time is a major constraint.","Budget constraints limited the project."],
+["thrive","/θraɪv/","verb","to grow and be very successful or healthy","يزدهر","Plants thrive in sunlight.","Small shops thrive in this area."]],
+[["contradict","/ˌkɑntrəˈdɪkt/","verb","to say the opposite of what someone else has said","يناقض","Your story seems to contradict the facts.","Don’t contradict your teacher in public."],
+["adapt","/əˈdæpt/","verb","to change in order to fit a new situation","يتكيّف","Animals adapt to cold climates.","It takes time to adapt to a new city."],
+["prioritize","/praɪˈɔrəˌtaɪz/","verb","to treat something as more important than other things","يعطي الأولوية","You should prioritize your health.","Learn to prioritize your tasks."],
+["hypothesis","/haɪˈpɑθəsəs/","noun","an idea that is suggested as an explanation and still needs testing","فرضية","The scientist tested her hypothesis.","The hypothesis was proven wrong."],
+["endorse","/ɛnˈdɔrs/","verb","to publicly say that you support someone or something","يؤيّد","Many experts endorse this method.","The mayor will endorse the plan."]]]};
+const O=a=>({w:a[0],ipa:a[1],pos:a[2],def:a[3],ar:a[4],e1:a[5],e2:a[6]});
+const ALL={};Object.values(LV).forEach(L=>L.forEach(d=>d.forEach(a=>ALL[a[0]]=O(a))));
+let POOL=Object.keys(ALL);
+const POS={n:"noun",v:"verb",adj:"adjective",adv:"adverb",prep:"preposition",conj:"conjunction"};
+// Your IELTS list: word|type|Arabic (definitions, IPA and examples are written by AI the day each lesson is prepared)
+const BANK=`scrap|v|يلغي|skræp
+protagonist|n|بطل القصة|proʊˈtæɡənəst
+enforce|v|يطبّق بالقوة|ɛnˈfɔrs
+pledge|v|يتعهد|plɛdʒ
+seminar|n|حلقة دراسية|ˈsɛməˌnɑr
+rational|adj|عقلاني|ˈræʃənəl
+subsidize|v|يدعم ماليًا|ˈsʌbsɪˌdaɪz
+arduous|adj|شاق|ˈɑrdʒuəs
+epidemic|n|وباء|ˌɛpəˈdɛmɪk
+debtor|n|مدين|ˈdɛtɚ
+online|adj|متصل بالإنترنت|ˈɔnˌlaɪn
+destiny|n|مصير|ˈdɛstəni
+magnitude|n|حجم|ˈmæɡnəˌtud
+infer|v|يستدل|ɪnˈfɝ
+tenet|n|مبدأ|ˈtɛnət
+hail|v|يمتدح|heɪl
+innovate|v|يبتكر|ˈɪnəˌveɪt
+collude|v|يتواطأ|kəˈlud
+wrath|n|غضب|ræθ
+propel|v|يدفع|prəˈpɛl
+obliterate|v|يمحو|əˈblɪtɚˌeɪt
+demise|n|زوال|dɪˈmaɪz
+wireless|adj|لاسلكي|ˈwaɪrlɪs
+peril|n|خطر داهم|ˈpɛrəl
+minimize|v|يقلل|ˈmɪnəˌmaɪz
+wind turbine|n|توربين رياح|waɪnd ˈtɝbaɪn
+empire|n|إمبراطورية|ˈɛmpaɪɚ
+contemplation|n|تأمل|ˌkɑntəmˈpleɪʃən
+indifference|n|لامبالاة|ɪnˈdɪfɚəns
+entitle|v|يخوّل|ɛnˈtaɪtəl
+make headway|v|يحرز تقدمًا|meɪk ˈhɛˌdweɪ
+retain|v|يحتفظ بـ|rɪˈteɪn
+sufficiency|n|اكتفاء|səˈfɪʃənsi
+editorial|n|افتتاحية|ˌɛdəˈtɔriəl
+disclose|v|يفصح|dɪˈskloʊz
+backpacker|n|سائح بحقيبة ظهر|ˈbækˌpækɚ
+look up to|v|يحترم|lʊk ʌp tu
+incentive|n|حافز|ɪnˈsɛntɪv
+leverage|n|نفوذ|ˈlɛvɚɪdʒ
+creditor|n|دائن|ˈkrɛdətɚ
+exponential|adj|أسّي|ˌɛkspoʊˈnɛnʃəl
+reptile|n|زاحف|ˈrɛptaɪl
+adversary|n|خصم|ˈædvɚˌsɛri
+avow|v|يعلن بصراحة|əˈvaʊ
+governance|n|حوكمة|ˈɡʌvɚnəns
+proactive|adj|استباقي|proʊˈæktɪv
+spate|n|موجة|speɪt
+outsourcing|n|تعهيد|aʊtˈsɔrsɪŋ
+stimulus|n|حافز|ˈstɪmjələs
+come to terms with|v|يتصالح مع|kʌm tu tɝmz wɪð
+conceivable|adj|معقول الحدوث|kənˈsivəbəl
+look after|v|يعتني بـ|lʊk ˈæftɚ
+accumulation|n|تراكم|əˌkjumjəˈleɪʃən
+liaison|n|تنسيق|liˈeɪˌzɑn
+castigate|v|يعاقب بشدة|ˈkæstəˌɡeɪt
+ubiquitous|adj|موجود في كل مكان|juˈbɪkwɪtəs
+expansion|n|توسع|ɪkˈspænʃən
+surveillance camera|n|كاميرا مراقبة|sɚˈveɪləns ˈkæmɚə
+optimal|adj|أمثل|ˈɑptəməl
+deviate|v|ينحرف|ˈdiviˌeɪt
+malnutrition|n|سوء تغذية|ˌmælnuˈtrɪʃən
+embody|v|يجسّد|ɪmˈbɑdi
+pose|v|يشكّل|poʊz
+solar panel|n|لوح شمسي|ˈsoʊlɚ ˈpænəl
+enforcement|n|إنفاذ|ɛnˈfɔrsmənt
+cut down on|v|يقلل من|kʌt daʊn ɑn
+squalor|n|بؤس|ˈskwɑlɚ
+astronomy|n|علم الفلك|əˈstrɑnəmi
+hypothetical|adj|افتراضي|ˌhaɪpəˈθɛtəkəl
+brutal|adj|وحشي|ˈbrutəl
+surmount|v|يتغلب|sɚˈmaʊnt
+reinforcement|n|تعزيز|ˌriɪnˈfɔrsmənt
+disrupt|v|يعطّل|dɪsˈrʌpt
+incorporate|v|يدمج|ɪnˈkɔrpɚˌeɪt
+skim|v|يتصفح|skɪm
+lethal|adj|قاتل|ˈliθəl
+interpretation|n|تفسير|ˌɪnˌtɝprɪˈteɪʃən
+futile|adj|عقيم|ˈfjutəl
+reticent|adj|متحفظ في الكلام|ˈrɛtɪsənt
+demonstrate|v|يثبت|ˈdɛmənˌstreɪt
+engagement|n|مشاركة|ɛnˈɡeɪdʒmənt
+distribution|n|توزيع|ˌdɪstrəˈbjuʃən
+discourse|n|خطاب|ˈdɪskɔrs
+incidence|n|معدل حدوث|ˈɪnsədəns
+milestone|n|محطة مهمة|ˈmaɪlˌstoʊn
+equilibrium|n|توازن|ˌikwəˈlɪbriəm
+presuppose|v|يفترض مسبقًا|ˌprisəˈpoʊz
+dubious|adj|مشكوك فيه|ˈdubiəs
+accelerate|v|يسرّع|ækˈsɛlɚˌeɪt
+publicity|n|دعاية|pəˈblɪsəti
+corroborate|v|يعزز|kɚˈɑbɚˌeɪt
+increasingly|adv|بشكل متزايد|ɪnˈkrisɪŋli
+intertwine|v|يتشابك|ˌɪntɚˈtwaɪn
+transparent|adj|شفاف|trænˈspɛrənt
+assumption|n|افتراض|əˈsʌmpʃən
+venture|n|مشروع مغامر|ˈvɛntʃɚ
+suffice|v|يكفي|səˈfaɪs
+adjust|v|يعدّل|əˈdʒʌst
+meet the demand|v|يلبي الطلب|mit ðə dɪˈmænd
+pompous|adj|متفاخر|ˈpɑmpəs
+chronicle|n|سجل تاريخي|ˈkrɑnɪkəl
+fortitude|n|جَلَد|ˈfɔrtɪˌtud
+bleak|adj|قاتم|blik
+inadvertently|adv|عن غير قصد|ˌɪnədˈvɝtəntli
+cultivate|v|يزرع وينمّي|ˈkʌltəˌveɪt
+synchronize|v|يزامن|ˈsɪŋkrəˌnaɪz
+consume|v|يستهلك|kənˈsum
+vengeful|adj|انتقامي|ˈvɛndʒfəl
+determination|n|عزيمة|dɪˌtɝməˈneɪʃən
+tactful|adj|لبق|ˈtæktfəl
+reprisal|n|انتقام|riˈpraɪzəl
+rampage|n|هياج|ˈræmˌpeɪdʒ
+persist|v|يثابر|pɚˈsɪst
+campus|n|حرم جامعي|ˈkæmpəs
+robustness|n|متانة|roʊˈbʌstnəs
+distance learning|n|تعليم عن بعد|ˈdɪstəns ˈlɝnɪŋ
+haven|n|ملاذ|ˈheɪvən
+drastically|adv|بشكل جذري|ˈdræstɪkli
+recount|v|يروي|rɪˈkaʊnt
+pedestrian|n|مشاة|pəˈdɛstriən
+lineage|n|نسب|ˈlɪniədʒ
+literacy|n|معرفة القراءة والكتابة|ˈlɪtɚəsi
+conscientious|adj|ضميري|ˌkɑnʃiˈɛnʃəs
+geology|n|علم الجيولوجيا|dʒiˈɑlədʒi
+as a result|adv|نتيجة لذلك|æz ə rɪˈzʌlt
+displace|v|يزيح|dɪˈspleɪs
+turn out|v|يتضح|tɝn aʊt
+circulation|n|توزيع صحفي|ˈsɝkjəˌleɪʃən
+strain|n|إجهاد|streɪn
+diversify|v|ينوّع|daɪˈvɝsəˌfaɪ
+arbitrate|v|يحكّم|ˈɑrbəˌtreɪt
+breakdown|n|عطل|ˈbreɪkˌdaʊn
+reservoir|n|خزان مياه|ˈrɛzəvˌwɑr
+flawless|adj|بلا عيب|ˈflɔləs
+malicious|adj|حاقد|məˈlɪʃəs
+imprisonment|n|سجن|ɪmˈprɪzənmənt
+conduct|v|يجري|ˈkɑndəkt
+indulge|v|ينغمس|ɪnˈdʌldʒ
+correlation|n|ارتباط|ˌkɔrəˈleɪʃən
+compulsory|adj|إلزامي|kəmˈpʌlsɚi
+expenditure|n|نفقات|ɪkˈspɛndətʃɚ
+initiate|v|يبادر|ɪˈnɪʃiˌeɪt
+drawback|n|سلبية|ˈdrɔˌbæk
+fertile|adj|خصب|ˈfɝtəl
+deduce|v|يستنتج|dɪˈdus
+polarization|n|استقطاب|ˌpoʊlɚəˈzeɪʃən
+implicit|adj|ضمني|ɪmˈplɪsət
+regulatory|adj|تنظيمي|ˈrɛɡjələˌtɔri
+subjective|adj|ذاتي|səbˈdʒɛktɪv
+accentuate|v|يبرز|ækˈsɛntʃueɪt
+frugal|adj|مقتصد|ˈfruɡəl
+keep up with|v|يواكب|kip ʌp wɪð
+paparazzi|n|مصورو المشاهير|ˌpɑpɑˈrɔˌzi
+gross domestic product|n|الناتج المحلي الإجمالي|ɡroʊs dəˈmɛstɪk ˈprɑdəkt
+heritage|n|تراث|ˈhɛrətədʒ
+burglary|n|سطو|ˈbɝɡlɚi
+cybersecurity|n|أمن سيبراني|ˌsaɪbɚsɪˈkjʊrəti
+corruption|n|فساد|kɚˈʌpʃən
+emission|n|انبعاث|ɪˈmɪʃən
+unravel|v|يفكّ|ənˈrævəl
+cyberattack|n|هجوم إلكتروني|ˈsaɪbɚəˌtæk
+deem|v|يعتبر|dim
+distort|v|يشوّه|dɪˈstɔrt
+jeopardize|v|يعرّض للخطر|ˈdʒɛpɚˌdaɪz
+disillusioned|adj|خائب الظن|ˌdɪsɪˈluʒənd
+beneficiary|n|مستفيد|ˌbɛnəˈfɪʃiˌɛri
+deprive|v|يحرم|dɪˈpraɪv
+supply chain|n|سلسلة التوريد|səˈplaɪ tʃeɪn
+account for|v|يفسر|əˈkaʊnt fɔr
+shareholder|n|مساهم|ˈʃɛrˌhoʊldɚ
+absorb|v|يمتص|əbˈzɔrb
+pretext|n|ذريعة|ˈpriˌtɛkst
+sporadic|adj|متقطع|spɚˈædɪk
+prerequisite|n|شرط مسبق|priˈrɛkwəzət
+whereby|adv|بموجبه|wɛrˈbaɪ
+latitude|n|حرية تصرف|ˈlætəˌtud
+step down|v|يتنحى|stɛp daʊn
+fraud|n|احتيال|frɔd
+discretion|n|تقدير|dɪˈskrɛʃən
+behalf|n|نيابة|bɪˈhæf
+bankrupt|adj|مفلس|ˈbæŋkrəpt
+tsunami|n|تسونامي|tsuˈnɑmi
+comprise|v|يتألف من|kəmˈpraɪz
+renowned|adj|شهير|rɪˈnaʊnd
+solemn|adj|جليل|ˈsɑləm
+shortage|n|نقص|ˈʃɔrtədʒ
+repercussion|n|تداعيات|ˌripɚˈkʌʃən
+lecturer|n|محاضر|ˈlɛktʃɚɚ
+vigor|n|حيوية|ˈvɪɡɚ
+refine|v|يصقل|rəˈfaɪn
+amenities|n|مرافق|əˈmɛnətiz
+magnify|v|يكبّر|ˈmæɡnəˌfaɪ
+overcrowding|n|اكتظاظ|ˈoʊvɚˌkraʊdɪŋ
+dividend|n|أرباح موزعة|ˈdɪvɪˌdɛnd
+dosage|n|جرعة|ˈdoʊsədʒ
+competence|n|كفاءة|ˈkɑmpətɪns
+countermeasure|n|إجراء مضاد|ˈkaʊntɚˌmɛʒɚ
+with regard to|prep|بخصوص|wɪð rɪˈɡɑrd tu
+disseminate|v|ينشر|dɪˈsɛməˌneɪt
+bachelor|n|بكالوريوس|ˈbætʃəlɚ
+disparity|n|تباين|dɪˈspɛrəti
+lapse|n|زلة|læps
+amendment|n|تعديل|əˈmɛndmənt
+recession|n|ركود|rɪˈsɛʃən
+job security|n|أمان وظيفي|dʒɑb sɪˈkjʊrəti
+set up|v|يؤسس|sɛt ʌp
+allocate|v|يخصص|ˈæləˌkeɪt
+take into account|v|يأخذ في الاعتبار|teɪk ˈɪntu əˈkaʊnt
+fallacy|n|مغالطة|ˈfæləsi
+pass away|v|يتوفى|pæs əˈweɪ
+conundrum|n|لغز|kəˈnʌndrəm
+ominous|adj|شؤم|ˈɑmənəs
+supervisor|n|مشرف|ˈsupɚˌvaɪzɚ
+perilous|adj|محفوف بالمخاطر|ˈpɛrələs
+deforestation|n|إزالة الغابات|dɪˌfɔrɪˈsteɪʃən
+discriminate|v|يميّز ضد|dɪˈskrɪməˌneɪt
+nostalgia|n|حنين|nɔˈstældʒə
+alter|v|يغيّر|ˈɔltɚ
+flood|n|فيضان|flʌd
+famine|n|مجاعة|ˈfæmən
+impulsive|adj|متهور|ɪmˈpʌlsɪv
+haphazard|adj|عشوائي|hæpˈhæzɚd
+prolific|adj|غزير الإنتاج|proʊˈlɪfɪk
+tribute|n|تحية|ˈtrɪbjut
+ingenuity|n|براعة|ˌɪndʒəˈnuəˌti
+parameter|n|معيار|pɚˈæmətɚ
+vulnerability|n|ضعف|ˌvʌlnɚəˈbɪlɪti
+obsession|n|هوس|əbˈsɛʃən
+liability|n|مسؤولية قانونية|ˌlaɪəˈbɪlɪti
+blueprint|n|مخطط|ˈbluˌprɪnt
+redundancy|n|تسريح|rɪˈdʌndənsi
+undertake|v|يتعهد|ˈʌndɚˌteɪk
+contrive|v|يدبّر|kənˈtraɪv
+sensationalism|n|إثارة|sɛnˈseɪʃənəˌlɪzəm
+relic|n|أثر|ˈrɛlɪk
+malfunction|n|عطل|mælˈfʌŋkʃən
+inherently|adv|بطبيعته|ɪnˈhɪrəntli
+recruitment|n|توظيف|rəˈkrutmənt
+protocol|n|بروتوكول|ˈproʊtəˌkɑl
+rampant|adj|جامح|ˈræmpənt
+bacteria|n|بكتيريا|bækˈtɪriə
+criminal|n|مجرم|ˈkrɪmənəl
+ideology|n|أيديولوجيا|ˌaɪdiˈɑlədʒi
+restore|v|يعيد|rɪˈstɔr
+quaint|adj|غريب وجذاب|kweɪnt
+elusive|adj|عصي|ɪˈlusɪv
+prestige|n|مكانة|prɛˈstiʒ
+menace|n|تهديد|ˈmɛnəs
+threshold|n|عتبة|ˈθrɛˌʃoʊld
+cornerstone|n|حجر الزاوية|ˈkɔrnɚˌstoʊn
+stand out|v|يبرز|stænd aʊt
+obscure|adj|غامض|əbsˈkjʊr
+oligarchy|n|حكم الأقلية|ˈɑləˌɡɑrki
+cacophony|n|ضوضاء|kæˈkɑfəni
+hierarchy|n|تسلسل هرمي|ˈhaɪɚˌɑrki
+call off|v|يلغي|kɔl ɔf
+lament|v|يندب|ləˈmɛnt
+zenith|n|ذروة|ˈzinəθ
+hitherto|adv|حتى الآن|ˈhɪðɝˈtu
+radiate|v|يشع|ˈreɪdiət
+attain|v|يبلغ|əˈteɪn
+dominate|v|يهيمن|ˈdɑməˌneɪt
+in terms of|prep|من ناحية|ɪn tɝmz ʌv
+comprehend|v|يستوعب|ˌkɑmpriˈhɛnd
+regime|n|نظام حكم|rəˈʒim
+municipal|adj|بلدي|mjuˈnɪsəpəl
+stalemate|n|جمود|ˈsteɪlˌmeɪt
+sever|v|يقطع|ˈsɛvɚ
+negate|v|ينفي|nɪˈɡeɪt
+isolate|v|يعزل|ˈaɪsəˌleɪt
+renounce|v|يتخلى عن|rɪˈnaʊns
+overdraft|n|سحب على المكشوف|ˈoʊvɚˌdræft
+foresight|n|بُعد نظر|ˈfɔrˌsaɪt
+equivalent|adj|مكافئ|ɪˈkwɪvələnt
+footprint|n|بصمة|ˈfʊtˌprɪnt
+offensive|adj|مسيء|əˈfɛnsɪv
+belligerent|adj|عدائي|bəˈlɪdʒɚənt
+stamina|n|تحمل|ˈstæmənə
+alleviate|v|يخفف|əˈliviˌeɪt
+overwhelming|adj|ساحق|ˌoʊvɚˈwɛlmɪŋ
+emphasis|n|تأكيد|ˈɛmfəsəs
+erosion|n|تآكل|ɪˈroʊʒən
+preclude|v|يمنع|prɪˈklud
+vested interest|n|مصلحة خاصة|ˈvɛstɪd ˈɪntrəst
+accrual|n|استحقاق|əˈkruəl
+irony|n|مفارقة|ˈaɪrəni
+detriment|n|ضرر|ˈdɛtrəmənt
+usher|v|يقود|ˈʌʃɚ
+methodology|n|منهجية|ˌmɛθəˈdɑlədʒi
+excursion|n|رحلة قصيرة|ɪkˈskɝʒən
+put off|v|يؤجل|pʊt ɔf
+mutation|n|طفرة|mjuˈteɪʃən
+condescending|adj|متعالٍ|ˌkɑndɪˈsɛndɪŋ
+offset|v|يعوّض|ɔfˈsɛt
+suppress|v|يقمع|səˈprɛs
+specify|v|يحدد|ˈspɛsəˌfaɪ
+relapse|n|انتكاسة|riˈlæps
+press freedom|n|حرية الصحافة|prɛs ˈfridəm
+ritual|n|طقس|ˈrɪtʃuəl
+undergo|v|يخضع لـ|ˌʌndɚˈɡoʊ
+eligible|adj|مؤهل|ˈɛlədʒəbəl
+censure|n|لوم|ˈsɛnʃɚ
+condone|v|يتغاضى عن|kənˈdoʊn
+extracurricular|adj|لا منهجي|ˌɛkstrəkɚˈɪkjəlɚ
+reassurance|n|طمأنة|ˌriəˈʃʊrəns
+dispel|v|يبدد|dɪˈspɛl
+enlightenment|n|تنوير|ɛnˈlaɪtənmənt
+endure|v|يتحمل|ɛndˈjʊr
+gallant|adj|شهم|ˈɡælənt
+extract|v|يستخرج|ˈɛkˌstrækt
+convert|v|يحوّل|ˈkɑnvɚt
+encryption|n|تشفير|ɛnˈkrɪpʃən
+credibility|n|مصداقية|ˌkrɛdəˈbɪlɪti
+amalgamate|v|يدمج|əˈmælɡəˌmeɪt
+cryptic|adj|غامض|ˈkrɪptɪk
+hybrid|n|هجين|ˈhaɪbrəd
+dispute|v|يجادل في|dɪˈspjut
+depreciation|n|انخفاض القيمة|dɪˌpriʃiˈeɪʃən
+parable|n|مثل رمزي|ˈpɛrəbəl
+enrich|v|يثري|ɛnˈrɪtʃ
+speculation|n|تكهن|ˌspɛkjəˈleɪʃən
+profoundly|adv|بعمق|proʊˈfaʊndli
+labor market|n|سوق العمل|ˈleɪbɚ ˈmɑrkət
+impetus|n|زخم|ˈɪmpətəs
+rescind|v|يلغي|rɪˈsɪnd
+supervise|v|يشرف|ˈsupɚˌvaɪz
+collaboration|n|تعاون|kəˌlæbɚˈeɪʃən
+avenue|n|سبيل|ˈævəˌnu
+anticipate|v|يتوقع|ænˈtɪsəˌpeɪt
+hijack|v|يختطف|ˈhaɪˌdʒæk
+natural resources|n|موارد طبيعية|ˈnætʃɚəl ˈrisɔrsɪz
+apparatus|n|جهاز|ˌæpɚˈætəs
+displacement|n|نزوح|dɪˈspleɪsmənt
+dimension|n|بُعد|dɪˈmɛnʃən
+monopoly|n|احتكار|məˈnɑpəli
+despise|v|يحتقر|dɪˈspaɪz
+prospect|n|احتمال|ˈprɑspɛkt
+take after|v|يشبه|teɪk ˈæftɚ
+beneficial|adj|مفيد|ˌbɛnəˈfɪʃəl
+multilateral|adj|متعدد الأطراف|ˌmʌltɪˈlætɚəl
+nourish|v|يغذّي|ˈnɝɪʃ
+implicate|v|يورّط|ˈɪmplɪˌkeɪt
+annex|v|يضم|ˈæˌnɛks
+boundary|n|حد فاصل|ˈbaʊndɚi
+sect|n|طائفة|sɛkt
+commemorate|v|يحيي ذكرى|kəˈmɛmɚˌeɪt
+blatant|adj|صارخ|ˈbleɪtənt
+momentum|n|زخم|moʊˈmɛntəm
+draw up|v|يصيغ|drɔ ʌp
+legislation|n|تشريعات|ˌlɛdʒəˈsleɪʃən
+act up|v|يتصرف بسوء|ækt ʌp
+indolent|adj|كسول|ˈɪndələnt
+gentrification|n|تحسين الأحياء|ˌdʒɛntrɪfɪˈkeɪʃən
+maintenance|n|صيانة|ˈmeɪntənəns
+nutrition|n|تغذية|nuˈtrɪʃən
+delineate|v|يحدد|dɪˈlɪniˌeɪt
+lucrative|adj|مربح|ˈlukrətɪv
+proficiency|n|إتقان|prəˈfɪʃənsi
+solace|n|عزاء|ˈsɑləs
+listless|adj|فاتر|ˈlɪstləs
+dwelling|n|مسكن|ˈdwɛlɪŋ
+biofuel|n|وقود حيوي|ˈbaɪoʊˌfjul
+facilitate|v|يسهّل|fəˈsɪləˌteɪt
+renaissance|n|نهضة|ˌrɛnəˈsɑns
+fragility|n|هشاشة|frəˈdʒɪləti
+unscrupulous|adj|عديم الضمير|ənˈskrupjələs
+timid|adj|جبان|ˈtɪmɪd
+dropout|n|متسرب|ˈdrɑˌpaʊt
+upheaval|n|اضطراب|əpˈhivəl
+notwithstanding|prep|بالرغم من|ˌnɑtwɪθˈstændɪŋ
+impudent|adj|وقح|ˈɪmpjədənt
+stratify|v|يصنّف طبقيًا|ˈstrætəˌfaɪ
+indoctrinate|v|يلقّن|ɪnˈdɑktrəˌneɪt
+outset|n|بداية|ˈaʊtˌsɛt
+innovation|n|ابتكار|ˌɪnəˈveɪʃən
+digression|n|استطراد|daɪˈɡrɛʃən
+summarize|v|يلخّص|ˈsʌmɚˌaɪz
+proximity|n|قرب|prɑkˈsɪməti
+ratify|v|يصادق|ˈrætəˌfaɪ
+infection|n|عدوى|ɪnˈfɛkʃən
+nationalism|n|قومية|ˈnæʃənəˌlɪzəm
+soar|v|يحلّق|sɔr
+underline|v|يؤكد|ˈʌndɚˌlaɪn
+dependence|n|اعتماد|dɪˈpɛndəns
+glean|v|يستخلص|ɡlin
+confer|v|يمنح|kənˈfɝ
+jubilant|adj|مبتهج|ˈdʒubələnt
+efficiency|n|كفاءة|ɪˈfɪʃənsi
+climate change|n|تغير المناخ|ˈklaɪmət tʃeɪndʒ
+attainment|n|تحصيل|əˈteɪnmənt
+equity|n|إنصاف|ˈɛkwəti
+stand for|v|يرمز إلى|stænd fɔr
+subsequently|adv|لاحقًا|ˈsʌbsəkwəntli
+endangered|adj|مهدد بالانقراض|ɛnˈdeɪndʒɚd
+exhaust|v|يستنفد|ɪɡˈzɔst
+diatribe|n|هجوم لاذع|ˈdaɪəˌtraɪb
+come up with|v|يبتكر|kʌm ʌp wɪð
+grassroots|n|القاعدة الشعبية|ˈɡræsˈruts
+automation|n|أتمتة|ɔtəˈmeɪʃən
+volatile|adj|متقلب|ˈvɑlətəl
+evaluation|n|تقييم|ɪˌvæljuˈeɪʃən
+facade|n|واجهة|fəˈsɑd
+fabricate|v|يلفّق|ˈfæbrəˌkeɪt
+implementation|n|تنفيذ|ˌɪmpləmɛnˈteɪʃən
+precedent|n|سابقة|ˈprɛsɪdənt
+sidestep|v|يتحاشى|ˈsaɪdˌstɛp
+exploitation|n|استغلال|ˌɛksplɔɪˈteɪʃən
+analogous|adj|مماثل|əˈnæləɡəs
+in the long run|adv|على المدى البعيد|ɪn ðə lɔŋ rʌn
+oppression|n|قمع|əˈprɛʃən
+detrimental|adj|مضر|ˌdɛtrəˈmɛntəl
+conviction|n|قناعة|kənˈvɪkʃən
+bring up|v|يربّي أو يطرح|brɪŋ ʌp
+vindictive|adj|حاقد|vɪnˈdɪktɪv
+hasten|v|يعجّل|ˈheɪsən
+viable|adj|قابل للتطبيق|ˈvaɪəbəl
+recede|v|يتراجع|rɪˈsid
+theft|n|سرقة|θɛft
+nurture|v|يرعى|ˈnɝtʃɚ
+guideline|n|إرشادات|ˈɡaɪdˌlaɪn
+safeguard|v|يصون|ˈseɪfˌɡɑrd
+humanitarian|adj|إنساني|ˌhjuˌmænəˈtɛriən
+dormant|adj|خامل|ˈdɔrmənt
+oblivion|n|نسيان|əˈblɪviən
+pull off|v|ينجح في|pʊl ɔf
+perpetuate|v|يديم|pɚˈpɛtʃəˌweɪt
+broadband|n|نطاق عريض|ˈbrɔdˌbænd
+terminate|v|ينهي|ˈtɝməˌneɪt
+curtail|v|يقلّص|kɚˈteɪl
+restrain|v|يكبح|riˈstreɪn
+progressive|adj|تقدمي|prəˈɡrɛsɪv
+smartphone|n|هاتف ذكي|ˈsmɑrtˌfoʊn
+contingent|adj|مشروط|kənˈtɪndʒənt
+concede|v|يسلّم بـ|kənˈsid
+abstain|v|يمتنع|əbˈsteɪn
+bring about|v|يتسبب في|brɪŋ əˈbaʊt
+syndrome|n|متلازمة|ˈsɪnˌdroʊm
+empower|v|يمكّن|ɪmˈpaʊɚ
+alliance|n|تحالف|əˈlaɪəns
+discrete|adj|منفصل|dɪˈskrit
+cartel|n|كارتل|kɑrˈtɛl
+workaholic|n|مدمن عمل|ˌwɝkəˈhɑlɪk
+transmit|v|ينقل|trænzˈmɪt
+consecutive|adj|متتالٍ|kənˈsɛkjətɪv
+microscope|n|مجهر|ˈmaɪkrəˌskoʊp
+perpetrate|v|يقترف|ˈpɝpəˌtreɪt
+reconnaissance|n|استطلاع|riˈkɑnəsəns
+admittedly|adv|يجب الاعتراف|ædˈmɪtɪdli
+exert|v|يبذل|ɪɡˈzɝt
+urbanization|n|تحضر|ˌɝbənəˈzeɪʃən
+amend|v|يعدّل قانونًا|əˈmɛnd
+gratitude|n|امتنان|ˈɡrætəˌtud
+clickbait|n|طُعم نقرات|ˈklɪkˌbeɪt
+manifesto|n|بيان|ˌmænəˈfɛˌstoʊ
+languish|v|يذبل|ˈlæŋɡwɪʃ
+synthesis|n|تركيب|ˈsɪnθəsəs
+enrol|v|يسجّل|ɪnˈroʊl
+haughty|adj|متكبر|ˈhɔti
+backlash|n|رد فعل عنيف|ˈbæˌklæʃ
+algorithm|n|خوارزمية|ˈælɡɚˌɪðəm
+heterogeneous|adj|متباين|ˌhɛtɚəˈdʒinjəs
+friction|n|احتكاك|ˈfrɪkʃən
+pursue|v|يسعى وراء|pɚˈsu
+mundane|adj|دنيوي|mənˈdeɪn
+provision|n|بند|prəˈvɪʒən
+reproduce|v|يتكاثر|ˌriprəˈdus
+miss out on|v|تفوته فرصة|mɪs aʊt ɑn
+impeccable|adj|لا تشوبه شائبة|ɪmˈpɛkəbəl
+segregate|v|يفصل|ˈsɛɡrəˌɡeɪt
+acquire|v|يكتسب|əˈkwaɪɚ
+eradicate|v|يستأصل|ɪˈrædəˌkeɪt
+negligence|n|إهمال|ˈnɛɡlədʒəns
+resemble|v|يشبه|rɪˈzɛmbəl
+tariff|n|تعرفة جمركية|ˈtɛrəf
+excessive|adj|مفرط|ɪkˈsɛsɪv
+standpoint|n|وجهة نظر|ˈstændˌpɔɪnt
+cumbersome|adj|مرهق|ˈkʌmbɚsəm
+contemptuous|adj|محتقر|kənˈtɛmptʃuəs
+shed light on|v|يلقي الضوء على|ʃɛd laɪt ɑn
+stroke|n|سكتة دماغية|stroʊk
+counterpart|n|نظير|ˈkaʊntɚˌpɑrt
+cosmopolitan|adj|عالمي الطابع|ˌkɑzməˈpɑlətən
+inquire|v|يستفسر|ɪnˈkwaɪr
+encompass|v|يشمل|ɛnˈkʌmpəs
+intervention|n|تدخل|ˌɪntɚˈvɛnʃən
+catapult|v|يقذف|ˈkætəˌpʌlt
+extent|n|مدى|ɪkˈstɛnt
+disdain|n|ازدراء|dɪsˈdeɪn
+mainstream|n|التيار السائد|ˈmeɪnˌstrim
+in spite of|prep|رغم|ɪn spaɪt ʌv
+concession|n|تنازل|kənˈsɛʃən
+bolster|v|يدعم|ˈboʊlstɚ
+candid|adj|صريح|ˈkændəd
+rotate|v|يتناوب|ˈroʊˌteɪt
+grandeur|n|عظمة|ɡrænˈdur
+simulation|n|محاكاة|ˌsɪmjəˈleɪʃən
+take over|v|يتولى|teɪk ˈoʊvɚ
+vandalism|n|تخريب|ˈvændəlɪzəm
+hacker|n|مخترق|ˈhækɚ
+characteristic|n|سمة|ˌkɛrəktɚˈɪstɪk
+amount to|v|يصل إلى|əˈmaʊnt tu
+credence|n|تصديق|ˈkridəns
+disproportionate|adj|غير متناسب|ˌdɪsprəˈpɔrʃənɪt
+slum|n|حي فقير|slʌm
+commodity|n|سلعة|kəˈmɑdəti
+circulate|v|يتداول|ˈsɝkjəˌleɪt
+degradation|n|تدهور|ˌdɛɡrəˈdeɪʃən
+accuracy|n|دقة|ˈækjɚəsi
+conservation|n|حفاظ على البيئة|ˌkɑnsɚˈveɪʃən
+thwart|v|يحبط|θwɔrt
+constituency|n|دائرة انتخابية|kənˈstɪtʃuənsi
+humanity|n|إنسانية|hjuˈmænɪti
+adage|n|حكمة مأثورة|ˈædədʒ
+fulfillment|n|إشباع|fʊlˈfɪlmənt
+concrete|adj|ملموس|kənˈkrit
+inoculation|n|تلقيح|ˌɪˌnɑkjəˈleɪʃən
+air quality|n|جودة الهواء|ɛr ˈkwɑləti
+hysteria|n|هستيريا|hɪˈstɛriə
+coalition|n|ائتلاف|ˌkoʊəˈlɪʃən
+refuge|n|ملجأ|ˈrɛfjudʒ
+renewal|n|تجديد|rɪˈnuəl
+prone|adj|عرضة|proʊn
+preface|n|تمهيد|ˈprɛfəs
+apathy|n|لامبالاة|ˈæpəθi
+embargo|n|حظر|ɛmˈbɑrɡoʊ
+cognition|n|إدراك|kɑɡˈnɪʃən
+sacrifice|v|يضحي|ˈsækrəˌfaɪs
+procure|v|يحصل على|proʊˈkjʊr
+crucial|adj|حاسم|ˈkruʃəl
+hand in|v|يسلّم|hænd ɪn
+inexorable|adj|لا يلين|ɪˈnɛksɚəbəl
+trigger|v|يُطلق|ˈtrɪɡɚ
+engage|v|ينخرط|ɛnˈɡeɪdʒ
+fill in|v|يملأ|fɪl ɪn
+commuter|n|مسافر يومي|kəˈmjutɚ
+wildfire|n|حريق غابات|ˈwaɪldˌfaɪɚ
+evolution|n|تطور|ˌɛvəˈluʃən
+consolidate|v|يوحّد|kənˈsɑlɪˌdeɪt
+simulate|v|يحاكي|ˈsɪmjələt
+accountable|adj|مسؤول|əˈkaʊntəbəl
+on the other hand|adv|من ناحية أخرى|ɑn ðə ˈʌðɚ hænd
+enhance|v|يعزز|ɛnˈhæns
+testimony|n|شهادة|ˈtɛstəˌmoʊni
+nefarious|adj|شرير|nəˈfɛriəs
+robust|adj|متين|roʊˈbʌst
+intensity|n|شدة|ɪnˈtɛnsəti
+expertise|n|خبرة فنية|ˌɛkspɚˈtiz
+audacious|adj|جسور|ɑˈdeɪʃəs
+prelude|n|مقدمة|ˈpreɪˌlud
+rebellion|n|تمرد|rɪˈbɛljən
+deficiency|n|نقص|dɪˈfɪʃənsi
+hazardous|adj|خطر|ˈhæzɚdəs
+atrocity|n|فظاعة|əˈtrɑsəti
+endeavor|n|سعي|ɪnˈdɛvɚ
+decorum|n|لياقة|dɪˈkɔrəm
+viability|n|قابلية للاستمرار|vaɪəˈbɪləti
+complacent|adj|متراخٍ|kəmˈpleɪsənt
+surge|v|يرتفع فجأة|sɝdʒ
+pinnacle|n|قمة|ˈpɪnəkəl
+expose|v|يعرّض|ɪkˈspoʊz
+prominence|n|بروز|ˈprɑmənəns
+populism|n|شعبوية|ˈpɑpjəˌlɪzəm
+fragile|adj|هش|ˈfrædʒəl
+legislate|v|يشرّع|ˈlɛdʒɪˌsleɪt
+impose|v|يفرض|ɪmˈpoʊz
+deride|v|يسخر|dɪˈraɪd
+assert|v|يؤكد|əˈsɝt
+meek|adj|وديع|mik
+exemption|n|إعفاء|ɪɡˈzɛmpʃən
+intrude|v|يتطفل|ɪnˈtrud
+complexity|n|تعقيد|kəmˈplɛksəti
+prudent|adj|حصيف|ˈprudənt
+show off|v|يتباهى|ʃoʊ ɔf
+provisional|adj|مؤقت|prəˈvɪʒənəl
+prodigy|n|نابغة|ˈprɑdədʒi
+elicit|v|يستخلص|ɪˈlɪsɪt
+justification|n|تبرير|ˌdʒʌstəfəˈkeɪʃən
+witty|adj|ظريف|ˈwɪti
+counterfeit|adj|مزوّر|ˈkaʊntɚˌfɪt
+welfare|n|رفاه|ˈwɛlˌfɛr
+habitat|n|موطن طبيعي|ˈhæbəˌtæt
+enact|v|يسنّ|ɪˈnækt
+indicator|n|مؤشر|ˈɪndəˌkeɪtɚ
+settlement|n|تسوية|ˈsɛtəlmənt
+bureau|n|مكتب|ˈbjʊroʊ
+salvage|v|ينقذ|ˈsælvədʒ
+chastise|v|يوبخ|tʃæˈstaɪz
+pesticide|n|مبيد حشري|ˈpɛstəˌsaɪd
+bilateral|adj|ثنائي|baɪˈlætɚəl
+alumni|n|خريجون|əˈlʌmˌnaɪ
+contention|n|ادعاء|kənˈtɛnʃən
+reluctance|n|تردد|rɪˈlʌktəns
+coherence|n|تماسك|koʊˈhɪrəns
+find out|v|يكتشف|faɪnd aʊt
+albeit|conj|وإن كان|ɔlˈbiɪt
+sentiment|n|شعور عام|ˈsɛntəmənt
+welfare state|n|دولة الرفاه|ˈwɛlˌfɛr steɪt
+loom|v|يلوح|lum
+propose|v|يقترح|prəˈpoʊz
+lay emphasis on|v|يركز على|leɪ ˈɛmfəsəs ɑn
+unprecedented|adj|غير مسبوق|ənˈprɛsɪˌdɛntɪd
+ordinance|n|مرسوم|ˈɔrdənəns
+deficit|n|عجز|ˈdɛfəsət
+quell|v|يخمد|kwɛl
+impartial|adj|نزيه|ɪmˈpɑrʃəl
+mediocrity|n|رداءة|ˌmidiˈɑkrəti
+tenure|n|فترة شغل|ˈtɛnjɚ
+dismantle|v|يفكك|dɪˈsmæntəl
+abolish|v|يلغي|əˈbɑlɪʃ
+conglomerate|n|تكتل شركات|kənˈɡlɑmɚət
+bulky|adj|ضخم|ˈbʌlki
+prohibition|n|حظر|ˌproʊəˈbɪʃən
+obstinate|adj|عنيد|ˈɑbstənət
+allege|v|يزعم|əˈlɛdʒ
+affinity|n|ألفة|əˈfɪnəti
+invoke|v|يستدعي|ɪnˈvoʊk
+intuition|n|حدس|ˌɪntuˈɪʃən
+patriarchal|adj|أبوي|ˌpeɪtriˈɑrkəl
+vegetation|n|نباتات|ˌvɛdʒəˈteɪʃən
+reconciliation|n|مصالحة|ˌrɛkənˌsɪliˈeɪʃən
+harness|v|يسخّر|ˈhɑrnəs
+expound|v|يشرح بإسهاب|ɪkˈspaʊnd
+depression|n|اكتئاب|dɪˈprɛʃən
+adhere to|v|يلتزم بـ|ədˈhɪr tu
+notorious|adj|سيئ السمعة|noʊˈtɔriəs
+inconsistent|adj|متناقض|ˌɪnkənˈsɪstənt
+souvenir|n|تذكار|ˌsuvəˈnɪr
+serenity|n|سكينة|sɚˈɛnəti
+inadequate|adj|غير كافٍ|ɪˈnædəkwət
+curriculum|n|منهج|kɚˈɪkjələm
+rapport|n|انسجام|ræˈpɔr
+neuron|n|خلية عصبية|ˈnʊrɑn
+behold|v|يشاهد|bɪˈhoʊld
+orient|v|يوجّه|ˈɔriˌɛnt
+permeate|v|يتخلل|ˈpɝmiˌeɪt
+take measures|v|يتخذ إجراءات|teɪk ˈmɛʒɚz
+postpone|v|يؤجل|poʊstˈpoʊn
+global warming|n|الاحتباس الحراري|ˈɡloʊbəl ˈwɔrmɪŋ
+pacify|v|يهدّئ|ˈpæsəˌfaɪ
+prosperity|n|رخاء|prɑˈspɛrəti
+taboo|n|محظور|tæˈbu
+placebo|n|دواء وهمي|pləˈsiboʊ
+amplify|v|يضخّم|ˈæmpləˌfaɪ
+clarify|v|يوضّح|ˈklɛrəˌfaɪ
+inclusive|adj|شامل|ɪnˈklusɪv
+divert|v|يحوّل مسار|daɪˈvɝt
+insight|n|بصيرة|ˈɪnˌsaɪt
+break down|v|ينهار|breɪk daʊn
+expatriate|n|مغترب|ɛkˈspeɪtriˌeɪt
+surpass|v|يتفوق على|sɚˈpæs
+deviation|n|انحراف|ˌdiviˈeɪʃən
+freelance|adj|عمل حر|ˈfriˌlæns
+side effect|n|أثر جانبي|saɪd ɪˈfɛkt
+ephemeral|adj|زائل|ɪˈfɛmɚəl
+xenophobia|n|كراهية الأجانب|ˌzɛnəˈfoʊbiə
+paramount|adj|بالغ الأهمية|ˈpɛrəˌmaʊnt
+repudiate|v|يرفض|riˈpjudiˌeɪt
+diplomacy|n|دبلوماسية|dɪˈploʊməsi
+give in|v|يستسلم|ɡɪv ɪn
+galvanize|v|يحفّز|ˈɡælvəˌnaɪz
+archaeology|n|علم الآثار|ˌɑrkiˈɑlədʒi
+subsequent|adj|لاحق|ˈsʌbsəkwənt
+devastate|v|يدمّر|ˈdɛvəˌsteɪt
+ambition|n|طموح|æmˈbɪʃən
+innovative|adj|مبتكر|ˈɪnəˌveɪtɪv
+zoning|n|تقسيم مناطق|ˈzoʊnɪŋ
+vigilance|n|يقظة|ˈvɪdʒələns
+hypocrisy|n|نفاق|hɪˈpɑkrəsi
+exonerate|v|يبرّئ|ɪɡˈzɑnɚˌeɪt
+lucid|adj|واضح|ˈlusəd
+revive|v|ينعش|rɪˈvaɪv
+awareness|n|وعي|əˈwɛrnəs
+squalid|adj|قذر|ˈskwɑləd
+nonchalant|adj|غير مكترث|ˌnɑnʃəˈlɑnt
+unwavering|adj|ثابت|ənˈweɪvɚɪŋ
+radiation|n|إشعاع|ˌreɪdiˈeɪʃən
+burden|n|عبء|ˈbɝdən
+refute|v|يدحض|rɪˈfjut
+scant|adj|شحيح|skænt
+arbitrary|adj|تعسفي|ˈɑrbəˌtrɛri
+thesis|n|رسالة|ˈθisəs
+play a role|v|يلعب دورًا|pleɪ ə roʊl
+dissertation|n|أطروحة|ˌdɪsɚˈteɪʃən
+subvert|v|يقوّض|səbˈvɝt
+robbery|n|سرقة|ˈrɑbɚi
+institution|n|مؤسسة|ˌɪnstɪˈtuʃən
+disability|n|إعاقة|ˌdɪsəˈbɪlɪti
+censorship|n|رقابة|ˈsɛnsɚˌʃɪp
+raise awareness|v|يرفع الوعي|reɪz əˈwɛrnəs
+profound|adj|عميق|proʊˈfaʊnd
+immigration|n|هجرة وافدة|ˌɪməˈɡreɪʃən
+bureaucratic|adj|بيروقراطي|ˌbjʊrəˈkrætɪk
+radius|n|نصف قطر|ˈreɪdiəs
+transparency|n|شفافية|trænˈspɛrənsi
+feasible|adj|ممكن التنفيذ|ˈfizəbəl
+appraise|v|يثمّن|əˈpreɪz
+overcome|v|يتغلب على|ˈoʊvɚˌkʌm
+minimal|adj|أدنى|ˈmɪnəməl
+distinguish|v|يميّز|dɪˈstɪŋɡwɪʃ
+infamy|n|سوء السمعة|ˈɪnfəmi
+appease|v|يهدئ|əˈpiz
+look into|v|يحقق في|lʊk ˈɪntu
+overlook|v|يتغاضى|ˈoʊvɚˌlʊk
+aloof|adj|متحفظ|əˈluf
+transcribe|v|ينسخ|trænˈskraɪb
+opulent|adj|باذخ|ˈɑpjələnt
+pertinent|adj|وثيق الصلة|ˈpɝtɪnɪnt
+precipitation|n|هطول|prɪˌsɪpɪˈteɪʃən
+ethic|n|أخلاقيات|ˈɛθɪk
+extinction|n|انقراض|ɪkˈstɪŋkʃən
+entail|v|يستلزم|ɛnˈteɪl
+erode|v|يتآكل|ɪˈroʊd
+excess|n|إفراط|ˈɛkˌsɛs
+attrition|n|استنزاف|əˈtrɪʃən
+sea level|n|مستوى سطح البحر|si ˈlɛvəl
+juncture|n|مرحلة حرجة|ˈdʒʌŋktʃɚ
+devout|adj|ورع|dɪˈvaʊt
+password|n|كلمة مرور|ˈpæˌswɝd
+stimulate|v|ينشّط|ˈstɪmjəˌleɪt
+diversity|n|تنوع|dɪˈvɝsɪti
+redeem|v|يخلّص|rɪˈdim
+exterminate|v|يبيد|ɪkˈstɝməˌneɪt
+diagnosis|n|تشخيص|ˌdaɪəɡˈnoʊsəs
+fervent|adj|متحمس|ˈfɝvənt
+vibrant|adj|نابض بالحياة|ˈvaɪbrənt
+lenient|adj|متساهل|ˈliniənt
+frivolous|adj|تافه|ˈfrɪvələs
+attribute|v|يعزو|ˈætrəˌbjut
+pensive|adj|متأمل|ˈpɛnsɪv
+rely on|v|يعتمد على|rɪˈlaɪ ɑn
+accreditation|n|اعتماد أكاديمي|əˌkrɛdəˈteɪʃən
+dogma|n|عقيدة جامدة|ˈdɑɡmə
+irreversible|adj|لا رجعة فيه|ˌɪrɪˈvɝsəbəl
+glacier|n|نهر جليدي|ˈɡleɪʃɚ
+capability|n|كفاءة|ˌkeɪpəˈbɪləti
+inhibit|v|يثبّط|ɪnˈhɪbət
+rebuttal|n|دحض|rɪˈbʌtəl
+semester|n|فصل دراسي|səˈmɛstɚ
+collaborate|v|يتعاون|kəˈlæbɚˌeɪt
+enclosure|n|سياج|ɛnˈkloʊʒɚ
+stipulate|v|ينص على|ˈstɪpjəˌleɪt
+metaphor|n|استعارة|ˈmɛtəfɔr
+analyze|v|يحلل|ˈænəˌlaɪz
+aspire|v|يتطلع|əˈspaɪr
+leisure|n|وقت فراغ|ˈlɛʒɚ
+empathy|n|تعاطف|ˈɛmpəθi
+redundant|adj|زائد|rɪˈdʌndənt
+isolation|n|عزلة|ˌaɪsəˈleɪʃən
+sturdy|adj|قوي البنية|ˈstɝdi
+evoke|v|يستحضر|ɪˈvoʊk
+in contrast|adv|في المقابل|ɪn ˈkɑntræst
+profit margin|n|هامش الربح|ˈprɑfət ˈmɑrdʒən
+garrulous|adj|ثرثار|ˈɡɛrələs
+scenario|n|سيناريو|sɪˈnɛrioʊ
+acquisition|n|اكتساب|ˌækwəˈzɪʃən
+cautious|adj|حذر|ˈkɔʃəs
+affiliate|v|يلحق|əˈfɪliˌeɪt
+work-life balance|n|توازن العمل والحياة|wɝk-laɪf ˈbæləns
+component|n|مكوّن|kəmˈpoʊnənt
+gravitate|v|ينجذب|ˈɡrævɪˌteɪt
+conjecture|n|تخمين|kənˈdʒɛktʃɚ
+sagacious|adj|حكيم|səˈɡeɪʃəs
+segregation|n|فصل عنصري|ˌsɛɡrəˈɡeɪʃən
+conventional|adj|تقليدي|kənˈvɛnʃənəl
+enumerate|v|يعدد|ɪˈnumɚˌeɪt
+integral|adj|جزء لا يتجزأ|ˈɪntəɡrəl
+consumption|n|استهلاك|kənˈsʌmpʃən
+documentary|n|فيلم وثائقي|ˌdɑkjəˈmɛntɚi
+streaming|n|بث مباشر|ˈstrimɪŋ
+plunge|v|يغوص|plʌndʒ
+optional|adj|اختياري|ˈɑpʃənəl
+get over|v|يتجاوز|ɡɛt ˈoʊvɚ
+criterion|n|معيار|kraɪˈtɪriən
+gruesome|adj|مروّع|ˈɡrusəm
+accommodation|n|إقامة|əˌkɑməˈdeɪʃən
+accolade|n|تكريم|ˈækəˌleɪd
+skepticism|n|تشكك|ˈskɛptɪˌsɪzəm
+subtlety|n|دقة|ˈsʌtəlti
+deter|v|يردع|dɪˈtɝ
+wary|adj|متيقظ|ˈwɛri
+impair|v|يضعف|ɪmˈpɛr
+staunch|adj|ثابت|stɔntʃ
+wistful|adj|شاعر بالحنين|ˈwɪstfəl
+pitfall|n|مزلق|ˈpɪtˌfɔl
+affirm|v|يؤكد|əˈfɝm
+rectitude|n|استقامة|ˈrɛktɪˌtud
+syllabus|n|مقرر دراسي|ˈsɪləbəs
+enroll|v|يسجّل|ɛnˈroʊl
+augment|v|يزيد|ɔɡˈmɛnt
+incur|v|يتكبد|ɪnˈkɝ
+consideration|n|اعتبار|kənˌsɪdɚˈeɪʃən
+densely populated|adj|كثيف السكان|ˈdɛnsli ˈpɑpjəˌleɪtɪd
+assign|v|يكلّف|əˈsaɪn
+withdrawal|n|انسحاب|wɪðˈdrɔəl
+insidious|adj|خبيث|ɪnˈsɪˌdiəs
+allude|v|يلمّح|əˈlud
+impede|v|يعوق|ɪmˈpid
+perpetual|adj|دائم|pɚˈpɛtʃuəl
+carry out|v|ينفذ|ˈkæri aʊt
+endowment|n|هبة|ɛnˈdaʊmənt
+equip|v|يجهّز|ɪˈkwɪp
+rationale|n|مبرر|ˌræʃəˈnæl
+inception|n|بداية|ɪnˈsɛpʃən
+fortify|v|يحصّن|ˈfɔrtɪˌfaɪ
+derive|v|يستمد|dɚˈaɪv
+conceive|v|يتصور|kənˈsiv
+come into effect|v|يدخل حيز التنفيذ|kʌm ˈɪntu ɪˈfɛkt
+dispose|v|يتخلص|dɪˈspoʊz
+complement|v|يكمّل|ˈkɑmpləmənt
+census|n|تعداد سكاني|ˈsɛnsəs
+ascribe|v|ينسب|əˈskraɪb
+cohesion|n|تماسك|koʊˈhiʒən
+drop out|v|ينسحب من الدراسة|drɑp aʊt
+oversight|n|إشراف|ˈoʊvɚˌsaɪt
+defendant|n|متهم|dɪˈfɛndənt
+splendor|n|روعة|ˈsplɛndɚ
+clone|n|نسخة وراثية|kloʊn
+inhabitant|n|ساكن|ɪnˈhæbətənt
+by and large|adv|بشكل عام|baɪ ənd lɑrdʒ
+embellish|v|يزخرف|ɪmˈbɛlɪʃ
+aftermath|n|تداعيات|ˈæftɚˌmæθ
+intrinsic|adj|جوهري|ɪnˈtrɪnsɪk
+contribution|n|مساهمة|ˌkɑntrəˈbjuʃən
+predominantly|adv|بشكل رئيسي|prɪˈdɑmənəntˌli
+bizarre|adj|غريب الأطوار|bəˈzɑr
+demanding|adj|شاق|dɪˈmændɪŋ
+conserve|v|يحفظ|kənˈsɝv
+sanction|n|عقوبة دولية|ˈsæŋkʃən
+pedantic|adj|متحذلق|pəˈdæntɪk
+stagnation|n|ركود|stæɡˈneɪʃən
+allude to|v|يلمّح إلى|əˈlud tu
+inclination|n|ميل|ˌɪnkləˈneɪʃən
+turn down|v|يرفض|tɝn daʊn
+subtract|v|يطرح|səbˈtrækt
+pursuit|n|سعي|pɚˈsut
+literacy rate|n|نسبة الإلمام بالقراءة|ˈlɪtɚəsi reɪt
+impinge|v|يمس|ɪmˈpɪndʒ
+metropolis|n|مدينة كبرى|məˈtrɑpələs
+figure out|v|يكتشف|ˈfɪɡjɚ aʊt
+logistics|n|لوجستيات|ləˈdʒɪstɪks
+imprudent|adj|طائش|ɪmˈprudənt
+assurance|n|تأكيد|əˈʃʊrəns
+infrastructure|n|بنية تحتية|ˌɪnfrəˈstrʌktʃɚ
+orientation|n|توجه|ˌɔriɛnˈteɪʃən
+jurisdiction|n|اختصاص قضائي|ˌdʒʊrəsˈdɪkʃən
+affect|v|يؤثر في|əˈfɛkt
+unilateral|adj|أحادي|ˌjunəˈlætɚəl
+eloquence|n|فصاحة|ˈɛləkwəns
+carbon footprint|n|البصمة الكربونية|ˈkɑrbən ˈfʊtˌprɪnt
+boom|n|ازدهار|bum
+aristocracy|n|أرستقراطية|ˌɛrəˈstɑkrəsi
+cheating|n|غش|ˈtʃitɪŋ
+turnover|n|معدل دوران|ˈtɝˌnoʊvɚ
+warrant|n|مبرر|ˈwɔrənt
+interact|v|يتفاعل|ˌɪntɚˈækt
+residential|adj|سكني|ˌrɛzɪˈdɛnʃəl
+wane|v|يتضاءل|weɪn
+fidelity|n|وفاء|fəˈdɛləti
+qualification|n|مؤهل|ˌkwɑləfəˈkeɪʃən
+volcano|n|بركان|vɑlˈkeɪnoʊ
+pharmaceutical|adj|دوائي|ˌfɑrməˈsutɪkəl
+revise|v|ينقّح|rɪˈvaɪz
+perceive|v|يدرك|pɚˈsiv
+vindicate|v|يبرّئ|ˈvɪndəkeɪt
+put up with|v|يتحمل|pʊt ʌp wɪð
+inertia|n|جمود|ɪˈnɝʃə
+pandemic|n|جائحة|pænˈdɛmɪk
+vow|n|نذر|vaʊ
+virtual reality|n|واقع افتراضي|ˈvɝtʃuəl riˈæləˌti
+hubris|n|غرور|ˈhjubrəs
+disperse|v|يتفرق|dɪˈspɝs
+digital divide|n|الفجوة الرقمية|ˈdɪdʒətəl dɪˈvaɪd
+relinquish|v|يتخلى|rɪˈlɪŋkwɪʃ
+partisan|adj|متحيز حزبيًا|ˈpɑrtəzən
+deterrent|n|رادع|dɪˈtɝrənt
+felony|n|جناية|ˈfɛləni
+eliminate|v|يقضي على|ɪˈlɪməˌneɪt
+legitimacy|n|شرعية|ləˈdʒɪtəməsi
+postgraduate|n|دراسات عليا|poʊstˈɡrædʒuət
+disintegrate|v|يتفكك|dɪˈsɪntəˌɡreɪt
+hazard|n|خطر|ˈhæzɚd
+telecommuting|n|عمل عن بعد|tɛləkəˈmjutɪŋ
+reprieve|n|إمهال|riˈpriv
+proclaim|v|يعلن|proʊˈkleɪm
+immerse|v|يغمر|ɪˈmɝs
+mugging|n|سطو في الشارع|ˈmʌɡɪŋ
+trafficking|n|اتجار|ˈtræfɪkɪŋ
+prosperous|adj|مزدهر|ˈprɑspɚəs
+inequality|n|تفاوت|ˌɪnɪˈkwɑləti
+formation|n|تكوين|fɔrˈmeɪʃən
+exotic|adj|غريب مثير|ɪɡˈzɑtɪk
+artificial intelligence|n|الذكاء الاصطناعي|ˌɑrtəˈfɪʃəl ɪnˈtɛlədʒəns
+sewage|n|مياه الصرف|ˈsuədʒ
+atom|n|ذرة|ˈætəm
+motivate|v|يحفّز|ˈmoʊtəˌveɪt
+donation|n|تبرع|doʊˈneɪʃən
+retaliate|v|يرد بالمثل|rɪˈtæliˌeɪt
+manifestation|n|مظهر|ˌmænəfɛˈsteɪʃən
+ample|adj|وافر|ˈæmpəl
+precipitate|v|يعجّل|prɪˈsɪpɪˌteɪt
+looting|n|نهب|ˈlutɪŋ
+overtake|v|يتجاوز|ˈoʊvɚˌteɪk
+plethora|n|كثرة|ˈplɛθɚə
+rebuke|v|يوبخ|riˈbjuk
+restrict|v|يقيّد|riˈstrɪkt
+detachment|n|انفصال|dɪˈtætʃmənt
+chromosome|n|كروموسوم|ˈkroʊməˌsoʊm
+forefront|n|الصدارة|ˈfɔrˌfrʌnt
+predicament|n|ورطة|prɪˈdɪkəmənt
+interface|n|واجهة|ˈɪntɚˌfeɪs
+potent|adj|قوي|ˈpoʊtənt
+stock market|n|سوق الأسهم|stɑk ˈmɑrkət
+utopia|n|مدينة فاضلة|juˈtoʊpiə
+omit|v|يحذف|oʊˈmɪt
+benchmark|n|معيار مرجعي|ˈbɛntʃˌmɑrk
+irrelevant|adj|غير ذي صلة|ɪˈrɛləvənt
+convention|n|عُرف|kənˈvɛnʃən
+allocation|n|تخصيص|ˌæləˈkeɪʃən
+captivate|v|يأسر|ˈkæptɪˌveɪt
+consequently|adv|نتيجة لذلك|ˈkɑnsəkwəntli
+destructive|adj|مدمر|dɪˈstrʌktɪv
+strive|v|يسعى جاهدًا|straɪv
+formulate|v|يصيغ|ˈfɔrmjəˌleɪt
+restriction|n|قيد|riˈstrɪkʃən
+break out|v|يندلع|breɪk aʊt
+emit|v|يبعث|ɪˈmɪt
+offender|n|مرتكب|əˈfɛndɚ
+adhere|v|يلتزم|ədˈhɪr
+interference|n|تدخل|ˌɪntɚˈfɪrəns
+martyr|n|شهيد|ˈmɑrtɚ
+idiom|n|تعبير اصطلاحي|ˈɪdiəm
+eloquently|adv|ببلاغة|ˈɛləkwəntli
+subsistence|n|كفاف|səbˈsɪstəns
+fall into place|v|تتضح الأمور|fɔl ˈɪntu pleɪs
+scandal|n|فضيحة|ˈskændəl
+mediate|v|يتوسط|ˈmidiˌeɪt
+exclusion|n|إقصاء|ɪkˈskluʒən
+indigenous|adj|أصلي|ɪnˈdɪdʒənəs
+reverence|n|إجلال|ˈrɛvɚəns
+intermittent|adj|متقطع|ˌɪntɚˈmɪtənt
+embark|v|يشرع في|ɛmˈbɑrk
+premise|n|مقدمة منطقية|ˈprɛmɪs
+bandwidth|n|عرض النطاق|ˈbændwɪdθ
+bureaucrat|n|موظف إداري|ˈbjʊrəˌkræt
+forgery|n|تزوير|ˈfɔrdʒɚi
+pluralism|n|تعددية|ˈplʊrəˌlɪzəm
+clarity|n|وضوح|ˈklɛrəti
+cease|v|يتوقف|sis
+prevention|n|وقاية|priˈvɛnʃən
+allergy|n|حساسية|ˈælɚdʒi
+loophole|n|ثغرة|ˈlupˌhoʊl
+tendency|n|ميل|ˈtɛndənsi
+variation|n|تباين|ˌvɛriˈeɪʃən
+remnant|n|بقية|ˈrɛmnənt
+manipulate|v|يتلاعب|məˈnɪpjəˌleɪt
+collective|adj|جماعي|kəˈlɛktɪv
+quandary|n|حيرة|ˈkwɑndɚi
+insufficient|adj|غير كافٍ|ˌɪnsəˈfɪʃənt
+contend|v|يزعم|kənˈtɛnd
+well-being|n|رفاهية|wɛl-ˈbiɪŋ
+reiterate|v|يكرر|riˈɪtɚˌeɪt
+merger|n|اندماج|ˈmɝdʒɚ
+apprehensive|adj|متوجس|ˌæprɪˈhɛnsɪv
+irate|adj|غاضب|aɪˈreɪt
+disadvantage|n|عيب|ˌdɪsədˈvæntɪdʒ
+credible|adj|موثوق|ˈkrɛdəbəl
+prediction|n|تنبؤ|priˈdɪkʃən
+aptitude|n|استعداد|ˈæptəˌtud
+provenance|n|أصل|ˈprɑvənəns
+expel|v|يطرد|ɪkˈspɛl
+predator|n|مفترس|ˈprɛdətɚ
+arrogance|n|غطرسة|ˈɛrəɡəns
+somber|adj|كئيب|ˈsɑmbɚ
+rigorous|adj|صارم|ˈrɪɡɚəs
+bankruptcy|n|إفلاس|ˈbæŋkrəpsi
+comply|v|يمتثل|kəmˈplaɪ
+tenacious|adj|متشبث|təˈneɪʃəs
+astonishing|adj|مدهش|əˈstɑnɪʃɪŋ
+anthropology|n|علم الإنسان|ˌænθrəˈpɑlədʒi
+curb|v|يكبح|kɝb
+rehabilitation|n|تأهيل|ˌrihəˌbɪləˈteɪʃən
+adamant|adj|مصرّ|ˈædəmənt
+viral|adj|منتشر بسرعة|ˈvaɪrəl
+ethos|n|روح|ˈiθɑs
+fabricated|adj|ملفق|ˈfæbrɪˌkeɪtəd
+hypothesize|v|يفترض علميًا|haɪˈpɑθəˌsaɪz
+integrate|v|يدمج|ˈɪntəˌɡreɪt
+fraudulent|adj|احتيالي|ˈfrɔdʒələnt
+interdependent|adj|متشابك الاعتماد|ˌɪntɚdɪˈpɛndənt
+platitude|n|كلام مبتذل|ˈplætɪˌtud
+stifle|v|يخنق|ˈstaɪfəl
+scrutiny|n|تدقيق|ˈskrutəni
+liberate|v|يحرّر|ˈlɪˌbɝˌeɪt
+flair|n|موهبة|flɛr
+predecessor|n|سلف|ˈprɛdəˌsɛsɚ
+fluent|adj|طليق|ˈfluənt
+virtuous|adj|فاضل|ˈvɝtʃuəs
+galaxy|n|مجرة|ˈɡæləksi
+enterprise|n|مشروع|ˈɛntɚˌpraɪz
+worldview|n|رؤية للعالم|ˈwɝldˌvju
+disposition|n|ميل|ˌdɪspəˈzɪʃən
+contradiction|n|تناقض|ˌkɑntrəˈdɪkʃən
+drought|n|جفاف|draʊt
+deregulation|n|رفع القيود التنظيمية|diˌrɛɡjəˈleɪʃən
+chronic|adj|مزمن|ˈkrɑnɪk
+psychology|n|علم النفس|saɪˈkɑlədʒi
+induce|v|يحفّز|ɪnˈdus
+longevity|n|طول العمر|lɔnˈdʒɛvəti
+erratic|adj|غير منتظم|ɪˈrætɪk
+reimburse|v|يسدد|ˌriɪmˈbɝs
+partial|adj|جزئي|ˈpɑrʃəl
+tyranny|n|طغيان|ˈtɪrəni
+greenhouse gas|n|غاز دفيئة|ˈɡrinˌhaʊs ɡæs
+scarce|adj|نادر|skɛrs
+shed|v|يتخلص من|ʃɛd
+abyss|n|هاوية|əˈbɪs
+foster|v|يرعى|ˈfɑstɚ
+cohort|n|فوج|ˈkoʊhɔrt
+contaminate|v|يلوّث|kənˈtæməˌneɪt
+motive|n|دافع|ˈmoʊtɪv
+parole|n|إفراج مشروط|pɚˈoʊl
+abide|v|يلتزم|əˈbaɪd
+withdraw|v|يسحب|wɪðˈdrɔ
+overtime|n|عمل إضافي|ˈoʊvɚˌtaɪm
+correlate|v|يرتبط|ˈkɔrəˌleɪt
+corollary|n|نتيجة طبيعية|ˈkɔrəˌlɛri
+phase out|v|يلغي تدريجيًا|feɪz aʊt
+injunction|n|أمر قضائي|ɪnˈdʒʌŋkʃən
+objection|n|اعتراض|əbˈdʒɛkʃən
+benign|adj|حميد|bɪˈnaɪn
+migrate|v|يهاجر|ˈmaɪˌɡreɪt
+disposal|n|تخلص|dɪˈspoʊzəl
+defer|v|يؤجل|dɪˈfɝ
+clumsy|adj|أخرق|ˈklʌmzi
+unemployment|n|بطالة|ˌʌnɪmˈplɔɪmənt
+tutor|n|مدرس خصوصي|ˈtutɚ
+deal with|v|يتعامل مع|dil wɪð
+flourishing|adj|مزدهر|ˈflɝɪʃɪŋ
+numeracy|n|مهارة الحساب|ˈnumɚəsi
+sequence|n|تسلسل|ˈsikwəns
+hamper|v|يعرقل|ˈhæmpɚ
+undoubtedly|adv|بلا شك|ənˈdaʊtɪdli
+envisage|v|يتصور|ɛnˈvɪzɪdʒ
+mosaic|n|فسيفساء|moʊˈzeɪɪk
+stability|n|استقرار|stəˈbɪlɪti
+transient|adj|عابر|ˈtrænʒənt
+folklore|n|فولكلور|ˈfoʊˌklɔr
+hereditary|adj|وراثي|hɚˈɛdəˌtɛri
+eternal|adj|أبدي|ɪˈtɝnəl
+prescription|n|وصفة طبية|prəˈskrɪpʃən
+morale|n|معنويات|mɚˈæl
+gradual|adj|تدريجي|ˈɡrædʒuəl
+kindergarten|n|روضة أطفال|ˈkɪndɚˌɡɑrtən
+tourist attraction|n|مَعلَم سياحي|ˈtʊrəst əˈtrækʃən
+invoice|n|فاتورة|ˈɪnvɔɪs
+arson|n|حرق متعمد|ˈɑrsən
+devise|v|يبتكر خطة|dɪˈvaɪz
+migration|n|هجرة|maɪˈɡreɪʃən
+accessible|adj|يمكن الوصول إليه|ækˈsɛsəbəl
+tuition|n|رسوم تعليم|tjuˈɪʃən
+impart|v|ينقل|ɪmˈpɑrt
+higher education|n|تعليم عالٍ|ˈhaɪɚ ˌɛdʒəˈkeɪʃən
+elucidate|v|يوضح|ɪˈlusəˌdeɪt
+cynical|adj|ساخر متشكك|ˈsɪnɪkəl
+culminate|v|يبلغ ذروته|ˈkʌlmɪˌneɪt
+competent|adj|كفء|ˈkɑmpətɪnt
+vitamin|n|فيتامين|ˈvaɪtəmən
+fiasco|n|إخفاق ذريع|fiˈæskoʊ
+invariably|adv|دائمًا دون استثناء|ɪnˈvɛriəbli
+austerity|n|تقشف|ɔˈstɛrɪti
+alienate|v|ينفّر|ˈeɪljəˌneɪt
+for instance|adv|على سبيل المثال|fɔr ˈɪnstəns
+prejudice|n|تحامل|ˈprɛdʒədɪs
+convey|v|ينقل|kənˈveɪ
+speculate|v|يتكهن|ˈspɛkjəˌleɪt
+appetite|n|شهية|ˈæpəˌtaɪt
+deflation|n|انكماش|dɪˈfleɪʃən
+thereafter|adv|بعد ذلك|ðɛˈræftɚ
+squander|v|يبدد|ˈskwɑndɚ
+surplus|n|فائض|ˈsɝpləs
+weed out|v|يستأصل|wid aʊt
+exploration|n|استكشاف|ˌɛksplɚˈeɪʃən
+mortality|n|وفيات|mɔrˈtæləti
+nullify|v|يبطل|ˈnʌləˌfaɪ
+agile|adj|رشيق|ˈædʒəl
+compliance|n|امتثال|kəmˈplaɪəns
+renew|v|يجدد|rɪˈnu
+divulge|v|يفشي|dɪˈvʌldʒ
+commence|v|يبدأ|kəˈmɛns
+intangible|adj|غير ملموس|ɪnˈtændʒəbəl
+imminent|adj|وشيك|ˈɪmənənt
+proportion|n|نسبة|prəˈpɔrʃən
+anecdote|n|حكاية|ˈænəkˌdoʊt
+incumbent|n|شاغل المنصب|ɪnˈkʌmbənt
+feasibility|n|جدوى|ˌfizəˈbɪləti
+compensate|v|يعوّض|ˈkɑmpənˌseɪt
+exuberant|adj|مفعم بالحيوية|ɪɡˈzubɚənt
+treacherous|adj|غادر|ˈtrɛtʃɚəs
+go through|v|يمر بـ|ɡoʊ θru
+telescope|n|تلسكوب|ˈtɛləˌskoʊp
+brandish|v|يلوّح|ˈbrændɪʃ
+associate|v|يربط بـ|əˈsoʊsiət
+catastrophic|adj|كارثي|ˌkætəˈstrɑfɪk
+peer|n|زميل|pɪr
+domesticate|v|يستأنس|dəˈmɛstəˌkeɪt
+sharply|adv|بحدة|ˈʃɑrpli
+autonomous|adj|مستقل ذاتيًا|ɔˈtɑnəməs
+analogy|n|تشبيه|əˈnælədʒi
+mobility|n|تنقل|moʊˈbɪləti
+pioneer|n|رائد|ˌpaɪəˈnɪr
+assess|v|يقيّم|əˈsɛs
+deputy|n|نائب|ˈdɛpjəti
+visa|n|تأشيرة|ˈvizə
+exhibit|v|يعرض|ɪɡˈzɪbɪt
+covert|adj|سري|ˈkoʊvɚt
+diverse|adj|متنوع|daɪˈvɝs
+mock|v|يسخر|mɑk
+flaw|n|عيب|flɔ
+laborious|adj|شاق|ləˈbɔriəs
+assail|v|يهاجم|əˈseɪl
+fall behind|v|يتخلف|fɔl bɪˈhaɪnd
+render|v|يجعل|ˈrɛndɚ
+bold|adj|جريء|boʊld
+arguably|adv|يمكن القول|ˈɑrɡjuəbli
+affluent|adj|ثري|ˈæfluənt
+condemn|v|يدين|kənˈdɛm
+thriving|adj|مزدهر|ˈθraɪvɪŋ
+trivial|adj|تافه|ˈtrɪviəl
+shrewd|adj|داهية|ʃrud
+retention|n|احتفاظ|riˈtɛnʃən
+hydrogen|n|هيدروجين|ˈhaɪdrədʒən
+accountability|n|مساءلة|əˈkaʊntəˌbɪlɪti
+bonus|n|علاوة|ˈboʊnəs
+catch up|v|يلحق بـ|kætʃ ʌp
+integrity|n|نزاهة|ɪnˈtɛɡrəti
+connotation|n|دلالة|ˌkɑnəˈteɪʃən
+epitome|n|مثال نموذجي|ɪˈpɪtəmi
+bureaucracy|n|بيروقراطية|bjʊˈrɑkrəsi
+impasse|n|طريق مسدود|ɪmˈpæs
+gist|n|خلاصة|dʒɪst
+inept|adj|عديم الكفاءة|ɪˈnɛpt
+variable|n|متغير|ˈvɛriəbəl
+uphold|v|يؤيد|əpˈhoʊld
+adverse|adj|سلبي|ædˈvɝs
+plague|n|طاعون|pleɪɡ
+landfill|n|مكب نفايات|ˈlændˌfɪl
+agenda|n|جدول أعمال|əˈdʒɛndə
+hurricane|n|إعصار|ˈhɝəˌkeɪn
+daunting|adj|مرهب|ˈdɔntɪŋ
+framework|n|إطار عمل|ˈfreɪmˌwɝk
+meager|adj|ضئيل|ˈmiɡɚ
+conversely|adv|على العكس|ˈkɑnvɚsli
+supplant|v|يحل محل|səˈplænt
+dedicated|adj|مخلص|ˈdɛdəkeɪtəd
+harmony|n|انسجام|ˈhɑrməni
+malnourished|adj|يعاني من سوء التغذية|mælˈnɝɪʃt
+succession|n|تعاقب|səkˈsɛʃən
+dignity|n|كرامة|ˈdɪɡnəti
+oblivious|adj|غافل|əˈblɪviəs
+unrealistic|adj|غير واقعي|ənriˈlɪstɪk
+crackdown|n|حملة صارمة|ˈkrækˌdaʊn
+vicinity|n|جوار|vəˈsɪnəti
+anonymous|adj|مجهول الهوية|əˈnɑnəməs
+decipher|v|يفك رموز|dɪˈsaɪfɚ
+congestion|n|ازدحام|kənˈdʒɛstʃən
+ozone layer|n|طبقة الأوزون|ˈoʊˌzoʊn ˈleɪɚ
+workforce|n|قوى عاملة|ˈwɝkˌfɔrs
+currency|n|عملة|ˈkɝənsi
+implication|n|تبعات|ˌɪmpləˈkeɪʃən
+endow|v|يهب|ɛnˈdaʊ
+deference|n|احترام|ˈdɛfɚəns
+embezzlement|n|اختلاس|ɛmˈbɛzəlmənt
+pervade|v|ينتشر في|pɚˈveɪd
+inflict|v|يلحق|ɪnˈflɪkt
+originate|v|ينشأ|ɚˈɪdʒəˌneɪt
+consequent|adj|لاحق|ˈkɑnsəkwənt
+subdue|v|يخضع|səbˈdu
+ethical|adj|أخلاقي|ˈɛθɪkəl
+mandate|n|تفويض|ˈmænˌdeɪt
+commerce|n|تجارة|ˈkɑmɚs
+ecology|n|علم البيئة|ɪˈkɑlədʒi
+repatriate|v|يعيد إلى الوطن|riˈpeɪtriˌeɪt
+life sentence|n|السجن المؤبد|laɪf ˈsɛntəns
+attendance|n|حضور|əˈtɛndəns
+marginalize|v|يهمّش|ˈmɑrdʒənəˌlaɪz
+unveil|v|يكشف النقاب عن|ənˈveɪl
+slogan|n|شعار|ˈsloʊɡən
+overview|n|نظرة عامة|ˈoʊvɚˌvju
+massive|adj|هائل|ˈmæsɪv
+interpret|v|يفسّر|ɪnˈtɝprət
+simplify|v|يبسّط|ˈsɪmpləˌfaɪ
+resurgence|n|انتعاش|riˈsɝdʒəns
+abrupt|adj|مفاجئ|əˈbrʌpt
+archive|n|أرشيف|ˈɑrˌkaɪv
+affluence|n|رفاهية|ˈæfluəns
+mechanism|n|آلية|ˈmɛkəˌnɪzəm
+repertoire|n|مجموعة|ˈrɛpɚˌtwɑr
+tax evasion|n|تهرب ضريبي|tæks ɪˈveɪʒən
+generosity|n|كرم|ˌdʒɛnɚˈɑsəti
+spectrum|n|طيف|ˈspɛktrəm
+hostile|adj|معادٍ|ˈhɑstəl
+ambivalence|n|تردد|æmˈbɪvələns
+convene|v|يجتمع|kənˈvin
+accommodate|v|يستوعب|əˈkɑməˌdeɪt
+appliance|n|جهاز منزلي|əˈplaɪəns
+entrepreneurship|n|ريادة الأعمال|ˌɑntrəprəˈnɝʃɪp
+ascent|n|صعود|əˈsɛnt
+controversy|n|جدل|ˈkɑntrəˌvɝsi
+breakthrough|n|اختراق علمي|ˈbreɪkˌθru
+misinformation|n|معلومات مضللة|ˌmɪsɪnfɚˈmeɪʃən
+fathom|v|يفهم|ˈfæðəm
+expedite|v|يعجّل|ˈɛkspɪˌdaɪt
+counteract|v|يعاكس|ˈkaʊntɚˌækt
+accrue|v|يتراكم|əˈkru
+resentment|n|استياء|rɪˈzɛntmənt
+headline|n|عنوان رئيسي|ˈhɛdˌlaɪn
+eminent|adj|مرموق|ˈɛmənənt
+owing to|prep|نظرًا لـ|ˈoʊɪŋ tu
+illiterate|adj|أمي|ɪˈlɪtɚət
+ascertain|v|يتأكد من|ˌæsɚˈteɪn
+pedigree|n|أصل|ˈpɛdəɡri
+persistent|adj|مثابر|pɚˈsɪstənt
+arena|n|ساحة|ɚˈinə
+defiant|adj|متحدٍّ|dɪˈfaɪənt
+refugee|n|لاجئ|ˈrɛfjudʒi
+penchant|n|ميل|ˈpɛntʃənt
+rigor|n|صرامة|ˈrɪɡɚ
+restraint|n|ضبط|rɪˈstreɪnt
+ponder|v|يتأمل|ˈpɑndɚ
+emergence|n|بروز|ɪˈmɝdʒəns
+wear out|v|يستهلك|wɛr aʊt
+dissolve|v|يذوب|dɪˈzɑlv
+sustainability|n|استدامة|səˌsteɪnəˈbɪlɪti
+outlook|n|نظرة مستقبلية|ˈaʊtˌlʊk
+retrospective|adj|بأثر رجعي|ˌrɛtrəˈspɛktɪv
+authentic|adj|أصيل|əˈθɛntɪk
+stance|n|موقف|stæns
+bias|n|تحيز|ˈbaɪəs
+overwhelm|v|يغمر|ˌoʊvɚˈwɛlm
+scatter|v|ينثر|ˈskætɚ
+denounce|v|يندد|dɪˈnaʊns
+conformity|n|امتثال|kənˈfɔrməti
+boycott|n|مقاطعة|ˈbɔɪˌkɑt
+media coverage|n|تغطية إعلامية|ˈmidiə ˈkʌvɚədʒ
+marginal|adj|هامشي|ˈmɑrdʒənəl
+reckless|adj|متهور|ˈrɛkləs
+eccentric|adj|غريب الأطوار|ɪkˈsɛntrɪk
+implausible|adj|غير معقول|ɪmˈplɔzəbəl
+stigma|n|وصمة عار|ˈstɪɡmə
+pay off|v|يؤتي ثماره|peɪ ɔf
+globalization|n|عولمة|ˌɡloʊbəlɪˈzeɪʃən
+wholesale|n|جملة|ˈhoʊlˌseɪl
+compile|v|يجمّع|kəmˈpaɪl
+retrieve|v|يسترجع|rɪˈtriv
+milieu|n|وسط اجتماعي|mɪlˈjʊ
+patronage|n|رعاية|ˈpætrənɪdʒ
+docile|adj|وديع|ˈdɑsəl
+incompatible|adj|غير متوافق|ˌɪnkəmˈpætəbəl
+setback|n|نكسة|ˈsɛtˌbæk
+vestige|n|أثر|ˈvɛstɪdʒ
+deprivation|n|حرمان|ˌdɛprəˈveɪʃən
+perish|v|يهلك|ˈpɛrɪʃ
+inevitably|adv|حتمًا|ɪˈnɛvətəbli
+capitalize|v|يستغل|ˈkæpətəˌlaɪz
+stagnate|v|يركد|ˈstæɡˌneɪt
+pandemonium|n|فوضى عارمة|ˌpændɪˈmoʊniəm
+primary school|n|مدرسة ابتدائية|ˈpraɪˌmɛri skul
+commotion|n|ضجة|kəˈmoʊʃən
+correspondingly|adv|بالمقابل|ˌkɔrəˈspɑndɪŋli
+consensus|n|إجماع|kənˈsɛnsəs
+ecosystem|n|نظام بيئي|ˈikoʊˌsɪstəm
+terrain|n|تضاريس|tɚˈeɪn
+frail|adj|واهن|freɪl
+assessment|n|تقييم|əˈsɛsmənt
+sightseeing|n|مشاهدة معالم|ˈsaɪtˈsiɪŋ
+ostensible|adj|ظاهري|ɑˈstɛnsəbəl
+contagious|adj|معدٍ|kənˈteɪdʒəs
+exceptional|adj|استثنائي|ɪkˈsɛpʃənəl
+inexpensive|adj|غير مكلف|ˌɪnɪkˈspɛnsɪv
+ethnicity|n|عرق|ɛθˈnɪsɪti
+conducive|adj|مؤدٍ إلى|kənˈdusɪv
+proliferation|n|تكاثر|ˌproʊlɪfɚˈeɪʃən
+clandestine|adj|سري|klænˈdɛstɪn
+insolvency|n|إعسار|ɪnˈsɑlvənsi
+sanguine|adj|متفائل|ˈsæŋɡwɪn
+propensity|n|نزعة|prəˈpɛnsɪti
+clash|n|صدام|klæʃ
+homelessness|n|التشرد|ˈhoʊmləsnəs
+hostility|n|عداء|hɑˈstɪləti
+exceed|v|يتجاوز|ɪkˈsid
+vaccine|n|لقاح|vækˈsin
+lifespan|n|متوسط العمر|ˈlaɪfˌspæn
+delegate|v|يفوّض|ˈdɛləˌɡeɪt
+overhaul|v|يجري إصلاحًا شاملًا|ˈoʊvɚˌhɔl
+evade|v|يتهرب|ɪˈveɪd
+ultimatum|n|إنذار نهائي|ˌʌltəˈmeɪtəm
+successor|n|خلف|səkˈsɛsɚ
+emanate|v|يصدر عن|ˈɛməˌneɪt
+insurgent|n|متمرد|ɪnˈsɝdʒənt
+perception|n|إدراك|pɚˈsɛpʃən
+urban planning|n|تخطيط حضري|ˈɝbən ˈplænɪŋ
+outsource|v|يتعاقد خارجيًا|aʊtˈsɔrs
+biochemistry|n|كيمياء حيوية|ˌbaɪoʊˈkɛməstri
+discrepancy|n|تفاوت|dɪˈskrɛpənsi
+inhibition|n|كبح|ˌɪnhəˈbɪʃən
+work out|v|يحل|wɝk aʊt
+analytical|adj|تحليلي|ˌænəˈlɪtɪkəl
+autonomy|n|استقلالية|ɔˈtɑnəmi
+allegation|n|ادعاء|ˌæləˈɡeɪʃən
+caveat|n|تحفظ|ˈkeɪviˌæt
+verge|n|حافة|vɝdʒ
+tumultuous|adj|صاخب|tuˈmʌlˌtʃuəs
+incite|v|يحرّض|ɪnˈsaɪt
+animosity|n|عداوة|ˌænəˈmɑsəti
+coincide|v|يتزامن|ˌkoʊɪnˈsaɪd
+underscore|v|يؤكد|ˌʌndɚˈskɔr
+inclusion|n|إدماج|ɪnˈkluʒən
+catalyst|n|عامل محفز|ˈkætələst
+narrative|n|سرد|ˈnærətɪv
+stagnant|adj|راكد|ˈstæɡnənt
+cosmos|n|كون|ˈkɑzmoʊs
+reality show|n|برنامج واقع|riˈæləˌti ʃoʊ
+mollify|v|يهدئ|ˈmɑləˌfaɪ
+viewership|n|نسبة المشاهدة|ˈvjuɚˌʃɪp
+distortion|n|تحريف|dɪˈstɔrʃən
+adaptation|n|تكيف|ˌædəpˈteɪʃən
+hardship|n|مشقة|ˈhɑrdʃɪp
+as opposed to|prep|بدلًا من|æz əˈpoʊzd tu
+landmark|n|معلم بارز|ˈlændˌmɑrk
+intricate|adj|معقد الدقائق|ˈɪntrəkət
+obsolete|adj|عفا عليه الزمن|ˈɑbsəˌlit
+markedly|adv|بشكل واضح|ˈmɑrkədli
+reprimand|v|يوبّخ|ˈrɛprəˌmænd
+advocacy|n|مناصرة|ˈædvəkəsi
+hold on|v|ينتظر|hoʊld ɑn
+on balance|adv|في المجمل|ɑn ˈbæləns
+cope|v|يتدبّر|koʊp
+sovereignty|n|سيادة|ˈsɑvrənti
+ingest|v|يبتلع|ɪnˈdʒɛst
+attribute to|v|ينسب إلى|ˈætrəˌbjut tu
+durable|adj|متين|ˈdʊrəbəl
+serene|adj|هادئ|sɚˈin
+adversity|n|محنة|ædˈvɝsɪˌti
+discard|v|يتخلص من|dɪˈskɑrd
+utilize|v|يستخدم|ˈjutəˌlaɪz
+nonprofit|adj|غير ربحي|nɑnˈprɑfət
+cohere|v|يتماسك|koʊˈhɪr
+contingency|n|طارئ|kənˈtɪndʒənsi
+supersede|v|يحل محل|ˌsupɚˈsid
+erupt|v|يندلع|ɪˈrʌpt
+organism|n|كائن حي|ˈɔrɡəˌnɪzəm
+equality|n|مساواة|ɪˈkwɑləti
+concise|adj|موجز|kənˈsaɪs
+tabloid|n|صحيفة صفراء|ˈtæblɔɪd
+odyssey|n|رحلة طويلة|ˈɑdəsi
+extrapolate|v|يستقرئ|ɛkˈstræpəˌleɪt
+utility|n|منفعة|juˈtɪləti
+thereby|adv|وبذلك|ˈðɛrˈbaɪ
+scarcity|n|ندرة|ˈskɛrsɪti
+acceleration|n|تسارع|ˌækˌsɛlɚˈeɪʃən
+replacement|n|بديل|rɪˈpleɪsmənt
+euphemism|n|تلطيف|ˈjufəˌmɪzəm
+ramification|n|تشعب|ˌræməfəˈkeɪʃən
+confront|v|يواجه|kənˈfrʌnt
+wildlife|n|حياة برية|ˈwaɪldˌlaɪf
+exaggerate|v|يبالغ|ɪɡˈzædʒɚˌeɪt
+authenticity|n|أصالة|ˌɔθənˈtɪsɪti
+resolution|n|قرار|ˌrɛzəˈluʃən
+pervasive|adj|منتشر|pɚˈveɪsɪv
+meritocracy|n|حكم الجدارة|mɛrɪˈtɔkrəsi
+prosecute|v|يقاضي|ˈprɑsəˌkjut
+indispensable|adj|لا غنى عنه|ˌɪndɪˈspɛnsəbəl
+verify|v|يتحقق من|ˈvɛrəˌfaɪ
+acid rain|n|مطر حمضي|ˈæsəd reɪn
+life expectancy|n|متوسط العمر المتوقع|laɪf ɪkˈspɛktənsi
+wipe out|v|يبيد|waɪp aʊt
+gadget|n|أداة صغيرة|ˈɡædʒət
+admonish|v|يوبخ|ædˈmɑnɪʃ
+trauma|n|صدمة نفسية|ˈtrɔmə
+vigorous|adj|نشيط|ˈvɪɡɚəs
+discern|v|يميّز|dɪˈsɝn
+bestow|v|يمنح|bɪˈstoʊ
+oust|v|يطيح|aʊst
+debunk|v|يفنّد|dɪˈbʌŋk
+adjourn|v|يؤجل جلسة|əˈdʒɝn
+addiction|n|إدمان|əˈdɪkʃən
+transition|n|انتقال|trænˈzɪʃən
+diligent|adj|مجتهد|ˈdɪlɪdʒənt
+give up|v|يتوقف عن|ɡɪv ʌp
+particle|n|جسيم|ˈpɑrtəkəl
+relieve|v|يخفف|rɪˈliv
+acclaim|n|استحسان|əˈkleɪm
+surveillance|n|مراقبة|sɚˈveɪləns
+confine|v|يحصر|kənˈfaɪn
+interaction|n|تفاعل|ˌɪntɚˈækʃən
+candor|n|صراحة|ˈkændɚ
+evolve|v|يتطور|ɪˈvɑlv
+cite|v|يستشهد|saɪt
+jargon|n|مصطلحات متخصصة|ˈdʒɑrɡən
+obesity|n|سمنة|oʊˈbisəti
+tapestry|n|نسيج|ˈtæpəstri
+subordinate|n|مرؤوس|səˈbɔrdəˌneɪt
+flourish|v|يزدهر|ˈflɝɪʃ
+nomad|n|بدوي|ˈnoʊˌmæd
+outbreak|n|تفشٍّ|ˈaʊtˌbreɪk
+contamination|n|تلوث|kənˌtæməˈneɪʃən
+transformation|n|تحول|ˌtrænsfɚˈmeɪʃən
+resilience|n|مرونة|rɪˈzɪliəns
+fulfill|v|يحقق|fʊlˈfɪl
+ardent|adj|متقد|ˈɑrdənt
+propaganda|n|دعاية|ˌprɑpəˈɡændə
+trajectory|n|مسار|trəˈdʒɛktɚi
+emigrate|v|يهاجر إلى الخارج|ˈɛməˌɡreɪt
+benevolence|n|إحسان|bəˈnɛvələns
+disparage|v|ينتقص|dɪˈspɛrɪdʒ
+exodus|n|نزوح جماعي|ˈɛksədəs
+doctrine|n|عقيدة|ˈdɑktrən
+empirical|adj|تجريبي|ɛmˈpɪrɪkəl
+exploit|v|يستغل|ˈɛkˌsplɔɪt
+acumen|n|فطنة|əˈkjumən
+stronghold|n|معقل|ˈstrɔŋˌhoʊld
+demographic|n|ديموغرافي|ˌdɛməˈɡræfɪk
+toxic|adj|سام|ˈtɑksɪk
+incessant|adj|متواصل|ɪnˈsɛsənt
+paradox|n|مفارقة|ˈpɛrəˌdɑks
+reverse|v|يعكس|rɪˈvɝs
+appeal|n|جاذبية|əˈpil
+anachronism|n|مفارقة زمنية|əˈnækrəˌnɪzəm
+enigma|n|لغز|ɪˈnɪɡmə
+dismal|adj|كئيب|ˈdɪzməl
+quantum|n|كمّ|ˈkwɑntəm
+rhetoric|n|بلاغة|ˈrɛtɚɪk
+do away with|v|يتخلص من|du əˈweɪ wɪð
+frustration|n|إحباط|frəˈstreɪʃən
+come across|v|يصادف|kʌm əˈkrɔs
+equation|n|معادلة|ɪˈkweɪʒən
+quota|n|حصة|ˈkwoʊtə
+eloquent|adj|فصيح|ˈɛləkwənt
+subscribe|v|يشترك|səbˈskraɪb
+genetics|n|علم الوراثة|dʒəˈnɛtɪks
+journalism|n|صحافة|ˈdʒɝnəˌlɪzəm
+secular|adj|علماني|ˈsɛkjəlɚ
+allure|n|سحر|əˈlʊr
+photosynthesis|n|التمثيل الضوئي|ˌfoʊtoʊˈsɪnθəsɪs
+dossier|n|ملف|dɔsˈjeɪ
+composition|n|تركيب|ˌkɑmpəˈzɪʃən
+distinct|adj|متميز|dɪˈstɪŋkt
+converge|v|يتقارب|kənˈvɝdʒ
+disruption|n|اضطراب|dɪsˈrʌpʃən
+revoke|v|يسحب|rɪˈvoʊk
+customs|n|جمارك|ˈkʌstəmz
+substantially|adv|بدرجة كبيرة|səbˈstænʃəli
+alarming|adj|مقلق|əˈlɑrmɪŋ
+oasis|n|واحة|oʊˈeɪsɪs
+upgrade|v|يحدّث|əpˈɡreɪd
+refrain|v|يمتنع|rɪˈfreɪn
+cunning|adj|ماكر|ˈkʌnɪŋ
+initiative|n|مبادرة|ɪˈnɪʃətɪv
+frontier|n|حدود|frənˈtɪr
+relocate|v|ينتقل|riˈloʊkeɪt
+privilege|n|امتياز|ˈprɪvlədʒ
+discourage|v|يثبّط|dɪˈskɝɪdʒ
+minimum wage|n|الحد الأدنى للأجور|ˈmɪnəməm weɪdʒ
+violate|v|ينتهك|ˈvaɪəleɪt
+biometric|adj|بيومتري|ˌbaɪəˈmɛtrək
+arbitrator|n|محكّم|ˈɑrbɪˌtreɪtɚ
+competitor|n|منافس|kəmˈpɛtətɚ
+sanctuary|n|محمية|ˈsæŋktʃuˌɛri
+dilemma|n|مأزق|dɪˈlɛmə
+sedentary|adj|قليل الحركة|ˈsɛdənˌtɛri
+resurrect|v|يحيي|ˌrɛzɚˈɛkt
+whilst|conj|بينما|waɪlst
+rivalry|n|تنافس|ˈraɪvəlri
+outpatient|n|مريض خارجي|ˈaʊtˌpeɪʃənt
+paradigm|n|نموذج فكري|ˈpɛrəˌdaɪm
+deterioration|n|تدهور|dɪˈtɪriɚˌeɪʃən
+conspicuous|adj|بارز|kənˈspɪkjuəs
+dynamics|n|ديناميكيات|daɪˈnæmɪks
+stakeholder|n|صاحب مصلحة|ˈsteɪkˌhoʊldɚ
+negligible|adj|ضئيل|ˈnɛɡlədʒəbəl
+mobilize|v|يعبّئ|ˈmoʊbəˌlaɪz
+dramatically|adv|بشكل كبير|drəˈmætɪkli
+trade deficit|n|عجز تجاري|treɪd ˈdɛfəsət
+lavish|adj|مترف|ˈlævɪʃ
+prevalence|n|انتشار|ˈprɛvələns
+predominant|adj|سائد|prɪˈdɑmənənt
+dominance|n|هيمنة|ˈdɑmənəns
+provoke|v|يستفز|prəˈvoʊk
+consultation|n|استشارة|ˌkɑnsəlˈteɪʃən
+audit|n|تدقيق|ˈɔdɪt
+brand loyalty|n|ولاء للعلامة|brænd ˈlɔɪəlti
+grievance|n|مظلمة|ˈɡrivəns
+start-up|n|شركة ناشئة|stɑrt-ʌp
+inculcate|v|يغرس|ˈɪŋkəlˌkeɪt
+confidentiality|n|سرية|ˌkɑnfəˌdɛnʃiˈæləti
+compromise|v|يساوم|ˈkɑmprəˌmaɪz
+quest|n|سعي|kwɛst
+fervor|n|حماسة|ˈfɝvɚ
+plagiarism|n|انتحال|ˈpleɪdʒɚˌɪzəm
+elaboration|n|تفصيل|ɪˌlæbɚˈeɪʃən
+gloss|v|يتجاهل|ɡlɔs
+robotics|n|علم الروبوتات|roʊˈbɑtɪks
+enable|v|يتيح|ɛˈneɪbəl
+boarding pass|n|بطاقة صعود|ˈbɔrdɪŋ pæs
+instigate|v|يحرّض|ˈɪnstəˌɡeɪt
+dwell|v|يقيم|dwɛl
+desertification|n|تصحر|dɪˌzɝtəfɪˈkeɪʃən
+unification|n|توحيد|ˌjunəfəˈkeɪʃən
+enrollment|n|تسجيل|ɛnˈroʊlmənt
+deplete|v|يستنزف|dɪˈplit
+tentative|adj|مبدئي|ˈtɛntətɪv
+layover|n|توقف مؤقت|ˈleɪˌoʊvɚ
+inhabit|v|يسكن|ɪnˈhæbət
+homogeneous|adj|متجانس|ˌhoʊməˈdʒiniəs
+sway|v|يؤثر|sweɪ
+instability|n|عدم استقرار|ˌɪnstəˈbɪlɪti
+break the ice|v|يكسر الجليد|breɪk ðə aɪs
+chronic illness|n|مرض مزمن|ˈkrɑnɪk ˈɪlnəs
+blunt|adj|فظ|blʌnt
+construe|v|يفسّر|kənˈstru
+recycle|v|يعيد التدوير|riˈsaɪkəl
+exposure|n|تعرض|ɪkˈspoʊʒɚ
+consumerism|n|نزعة استهلاكية|kənˈsumɚˌɪzəm
+take up|v|يبدأ ممارسة|teɪk ʌp
+compassion|n|تعاطف|kəmˈpæʃən
+democracy|n|ديمقراطية|dɪˈmɑkrəsi
+coerce|v|يكره|koʊˈɝs
+end up|v|ينتهي به الأمر|ɛnd ʌp
+reclusive|adj|منعزل|rɪˈklusɪv
+kidnapping|n|خطف|ˈkɪdˌnæpɪŋ
+yield|v|يُنتج|jild
+zeal|n|حماس|zil
+nanotechnology|n|تقنية النانو|ˌnænoʊtɛkˈnɑləˌdʒi
+sphere|n|مجال|sfɪr
+wield|v|يمارس|wild
+acute|adj|حاد|əˈkjut
+coursework|n|أعمال الفصل|ˈkɔrˌswɝk
+public transport|n|نقل عام|ˈpʌblɪk trænˈspɔrt
+dreary|adj|كئيب|ˈdrɪri
+consult|v|يستشير|kənˈsʌlt
+drastic|adj|جذري|ˈdræstɪk
+indict|v|يتهم رسميًا|ɪnˈdaɪt
+cumulative|adj|تراكمي|ˈkjumjələtɪv
+enlarge|v|يوسّع|ɛnˈlɑrdʒ
+intervene|v|يتدخل|ˌɪntɚˈvin
+precarious|adj|غير مستقر|priˈkɛriəs
+shrink|v|يتقلص|ʃrɪŋk
+gregarious|adj|اجتماعي|ɡrəˈɡɛriəs
+literate|adj|متعلم|ˈlɪtɚət
+entity|n|كيان|ˈɛntəti
+corporation|n|مؤسسة|ˌkɔrpɚˈeɪʃən
+chaos|n|فوضى|ˈkeɪɑs
+prestigious|adj|مرموق|prɛˈstɪdʒəs
+notably|adv|على نحو ملحوظ|ˈnoʊtəbli
+downtown|n|وسط المدينة|ˈdaʊnˈtaʊn
+stereotype|n|صورة نمطية|ˈstɛriəˌtaɪp
+run out of|v|ينفد منه|rʌn aʊt ʌv
+asset|n|أصل|ˈæˌsɛt
+consistency|n|اتساق|kənˈsɪstənsi
+disdainful|adj|متعالٍ|dɪsˈdeɪnfəl
+in addition|adv|بالإضافة إلى ذلك|ɪn əˈdɪʃən
+overlap|v|يتداخل|ˈoʊvɚˌlæp
+representation|n|تمثيل|ˌrɛprəzɛnˈteɪʃən
+verdict|n|حكم|ˈvɝdɪkt
+revered|adj|موقّر|rɪˈvɪrd
+bear in mind|v|يضع في الحسبان|bɛr ɪn maɪnd
+anomaly|n|شذوذ|əˈnɑməli
+sort out|v|يرتب|sɔrt aʊt
+admission|n|قبول|ædˈmɪʃən
+illiteracy|n|أمية|ɪˈlɪtɚəsi
+zealous|adj|متحمس|ˈzɛləs
+assembly|n|تجمع|əˈsɛmbli
+impunity|n|إفلات من العقاب|ɪmˈpjunɪti
+antidote|n|ترياق|ˈæntɪˌdoʊt
+convict|v|يدين|ˈkɑnvɪkt
+get along|v|ينسجم|ɡɛt əˈlɔŋ
+point out|v|يشير إلى|pɔɪnt aʊt
+recur|v|يتكرر|rɪˈkɝ
+tolerance|n|تسامح|ˈtɑlɚəns
+aggravate|v|يفاقم|ˈæɡrəˌveɪt
+compensation|n|تعويض|ˌkɑmpənˈseɪʃən
+enthusiastic|adj|متحمس|ɪnˌθuziˈæstɪk
+espouse|v|يتبنى|ɪˈspaʊz
+synonym|n|مرادف|ˈsɪnəˌnɪm
+resonate|v|يتردد|ˈrɛzəˌneɪt
+plea|n|التماس|pli
+flamboyant|adj|مبهرج|flæmˈbɔɪənt
+sovereign|n|حاكم|ˈsɑvrən
+doom|v|يحكم بالفشل|dum
+commend|v|يثني على|kəˈmɛnd
+withstand|v|يصمد أمام|wɪθˈstænd
+maturity|n|نضج|məˈtʃʊrəti
+era|n|حقبة|ˈɛrə
+ameliorate|v|يحسّن|əˈmiljɚˌeɪt
+outweigh|v|يفوق أهمية|ˈaʊˌtweɪ
+itinerary|n|مسار الرحلة|aɪˈtɪnɚˌɛri
+make up for|v|يعوّض عن|meɪk ʌp fɔr
+prototype|n|نموذج أولي|ˈproʊtəˌtaɪp
+abandon|v|يتخلى عن|əˈbændən
+rectify|v|يصحح|ˈrɛktəˌfaɪ
+authorize|v|يفوّض|ˈɔθɚˌaɪz
+parliament|n|برلمان|ˈpɑrləmənt
+calamity|n|نكبة|kəˈlæməti
+virtually|adv|فعليًا|ˈvɝtʃuəli
+rudiment|n|أساسيات|ˈrudɪmənt
+enhancement|n|تحسين|ɛnˈhænsmənt
+repress|v|يقمع|riˈprɛs
+imperative|adj|ضروري|ɪmˈpɛrətɪv
+exempt|adj|معفى|ɪɡˈzɛmpt
+phenomenon|n|ظاهرة|fəˈnɑməˌnɑn
+intercept|v|يعترض|ˌɪntɚˈsɛpt
+furnish|v|يزوّد|ˈfɝnɪʃ
+deceptive|adj|خادع|dɪˈsɛptɪv
+misnomer|n|تسمية خاطئة|mɪˈsnoʊmɚ
+enlighten|v|ينوّر|ɛnˈlaɪtən
+distinction|n|تمييز|dɪˈstɪŋkʃən
+social media|n|وسائل التواصل الاجتماعي|ˈsoʊʃəl ˈmidiə
+offspring|n|ذرية|ˈɔfˌsprɪŋ
+aspiration|n|تطلع|ˌæspɚˈeɪʃən
+indifferent|adj|غير مبالٍ|ɪnˈdɪfrənt
+impartiality|n|حياد|ˌɪmˌpɑrʃiˈælɪti
+antagonist|n|خصم|ænˈtæɡənəst
+deforest|v|يزيل الغابات|dɪˈfɔrəst
+resolve|v|يحلّ|riˈzɑlv
+blood pressure|n|ضغط الدم|blʌd ˈprɛʃɚ
+turmoil|n|اضطراب|ˈtɝˌmɔɪl
+repository|n|مستودع|riˈpɑzəˌtɔri
+depict|v|يصوّر|dɪˈpɪkt
+reconcile|v|يوفّق|ˈrɛkənˌsaɪl
+genome|n|جينوم|ˈdʒiˌnoʊm
+renewable|adj|متجدد|riˈnuəbəl
+juvenile|adj|حدث|ˈdʒuvənəl
+austere|adj|متقشف|ɔˈstɪr
+rush hour|n|ساعة الذروة|rʌʃ ˈaʊɚ
+prognosis|n|تكهن بالمرض|prɑɡˈnoʊsəs
+rote learning|n|تعلم بالتلقين|roʊt ˈlɝnɪŋ
+bastion|n|معقل|ˈbæstʃən
+optimism|n|تفاؤل|ˈɑptəˌmɪzəm
+essence|n|جوهر|ˈɛsəns
+exemplary|adj|نموذجي|ɪɡˈzɛmplɚi
+vocational|adj|مهني|voʊˈkeɪʃənəl
+downturn|n|تراجع|ˈdaʊnˌtɝn
+cardiovascular|adj|قلبي وعائي|ˌkɑrdioʊˈvæskjəlɚ
+boil down to|v|يتلخص في|bɔɪl daʊn tu
+penetrate|v|يخترق|ˈpɛnəˌtreɪt
+circumstance|n|ظرف|ˈsɝkəmˌstæns
+denote|v|يدل على|dɪˈnoʊt
+arise|v|ينشأ|ɚˈaɪz
+plight|n|محنة|plaɪt
+revenue|n|إيرادات|ˈrɛvəˌnu
+exaggeration|n|مبالغة|ɪɡˌzædʒɚˈeɪʃən
+poaching|n|صيد جائر|ˈpoʊtʃɪŋ
+whimsical|adj|نزِق|ˈwɪmzɪkəl
+cooperative|adj|تعاوني|koʊˈɑpɚˌeɪtɪv
+faculty|n|كلية|ˈfækəlti
+consortium|n|اتحاد شركات|kənˈsɔrʃiəm
+punishment|n|عقاب|ˈpʌnɪʃmənt
+infiltrate|v|يتسلل|ˈɪnfɪlˌtreɪt
+ruthless|adj|عديم الرحمة|ˈruθləs
+resort|n|منتجع|rɪˈzɔrt
+subsidy|n|دعم مالي|ˈsʌbsɪdi
+retract|v|يتراجع|riˈtrækt
+unanimous|adj|بالإجماع|juˈnænəməs
+molecule|n|جزيء|ˈmɑləˌkjul
+mindset|n|عقلية|ˈmaɪndˌsɛt
+destination|n|وجهة|ˌdɛstəˈneɪʃən
+fraternity|n|أخوّة|frəˈtɝnəti
+therapy|n|علاج|ˈθɛrəpi
+spearhead|v|يقود|ˈspɪrˌhɛd
+antibiotic|n|مضاد حيوي|ˌæntibaɪˈɑtɪk
+crux|n|لب المسألة|krʌks
+decree|v|يصدر مرسومًا|dɪˈkri
+abundance|n|وفرة|əˈbʌndəns
+inconsistency|n|تناقض|ˌɪnkənˈsɪstənsi
+mentor|n|مرشد|ˈmɛnˌtɔr
+biodiversity|n|تنوع حيوي|ˌbaɪoʊdaɪˈvɝsəti
+transplant|n|زراعة عضو|trænˈsplænt
+fossil fuel|n|وقود أحفوري|ˈfɑsəl ˈfjuəl
+conjure|v|يستحضر|ˈkɑndʒɚ
+hurdle|n|عقبة|ˈhɝdəl
+totalitarian|adj|شمولي|ˌtoʊˌtælɪˈtɛriən
+rupture|v|ينفجر|ˈrʌptʃɚ
+entrepreneur|n|رائد أعمال|ˌɑntrəprəˈnɝ
+discord|n|خلاف|ˈdɪskɔrd
+encounter|v|يصادف|ɪnˈkaʊntɚ
+articulate|v|يعبّر بوضوح|ɑrˈtɪkjəˌleɪt
+ambiguity|n|غموض|ˌæmbɪˈɡjuəti
+astute|adj|فطن|əˈstut
+immunity|n|مناعة|ɪˈmjunəti
+get through|v|يتخطى|ɡɛt θru
+constrain|v|يقيّد|kənˈstreɪn
+lobbying|n|ضغط سياسي|ˈlɑbiɪŋ
+capitalism|n|رأسمالية|ˈkæpɪtəˌlɪzəm
+sprawl|n|تمدد عمراني|sprɔl
+fees|n|رسوم دراسية|fiz
+back up|v|يدعم|bæk ʌp
+in conclusion|adv|في الختام|ɪn kənˈkluʒən
+occupation|n|مهنة|ˌɑkjəˈpeɪʃən
+interest rate|n|سعر الفائدة|ˈɪntrəst reɪt
+sustainable|adj|مستدام|səˈsteɪnəbəl
+reformist|adj|إصلاحي|rɪˈfɔrmɪst
+get to grips with|v|يتمكن من|ɡɛt tu ɡrɪps wɪð
+skirmish|n|مناوشة|ˈskɝmɪʃ
+sluggish|adj|بطيء|ˈslʌɡɪʃ
+cost of living|n|تكلفة المعيشة|kɑst ʌv ˈlɪvɪŋ
+to a certain extent|adv|إلى حد ما|tu ə ˈsɝtən ɪkˈstɛnt
+underpin|v|يدعم|ˈʌndɚˌpɪn
+law enforcement|n|إنفاذ القانون|lɔ ɛnˈfɔrsmənt
+compound|n|مركب|ˈkɑmpaʊnd
+rule out|v|يستبعد|rul aʊt
+tedious|adj|ممل|ˈtidiəs
+presume|v|يفترض|prɪˈzum
+due to|prep|بسبب|du tu
+immune system|n|جهاز المناعة|ɪˈmjun ˈsɪstəm
+formidable|adj|هائل|ˈfɔrmədəbəl
+illegitimate|adj|غير شرعي|ˌɪlɪˈdʒɪtəmɪt
+fanaticism|n|تعصب|fəˈnætəˌsɪzəm
+constitute|v|يشكّل|ˈkɑnstəˌtut
+supremacy|n|تفوق|səˈprɛməsi
+grow up|v|يكبر|ɡroʊ ʌp
+hindrance|n|عائق|ˈhɪndrəns
+dichotomy|n|ثنائية متضادة|daɪˈkɑtəmi
+inaugurate|v|يدشّن|ɪˈnɔɡjɚɪt
+bargain|n|صفقة رابحة|ˈbɑrɡən
+ailment|n|علة|ˈeɪlmənt
+reliability|n|موثوقية|riˌlaɪəˈbɪləti
+restoration|n|ترميم|ˌrɛstɚˈeɪʃən
+influencer|n|مؤثر|ˈɪnfluənsɚ
+gene|n|جين|dʒin
+precede|v|يسبق|prɪˈsid
+compatible|adj|متوافق|kəmˈpætəbəl
+insolence|n|وقاحة|ˈɪnsələns
+manifest|v|يظهر|ˈmænəˌfɛst
+extol|v|يمجّد|ɪkˈstoʊl
+tenant|n|مستأجر|ˈtɛnənt
+retribution|n|قصاص|ˌrɛtrəˈbjuʃən
+intact|adj|سليم|ɪnˈtækt
+stoic|adj|رواقي|ˈstoʊɪk
+enduring|adj|دائم|ɛndˈjʊrɪŋ
+decisive|adj|حاسم|dɪˈsaɪsɪv
+misconception|n|فهم خاطئ|mɪskənˈsɛpʃən
+strenuous|adj|شاق|ˈstrɛnjuəs
+fluctuation|n|تذبذب|ˌflʌktʃuˈeɪʃən
+transaction|n|معاملة|trænˈzækʃən
+transcend|v|يتجاوز|trænˈsɛnd
+assault|n|اعتداء|əˈsɔlt
+adherent|n|معتنق|ədˈhɪrənt
+agglomeration|n|تكتل|əˌɡlɑmɚˈeɪʃən
+assimilate|v|يستوعب|əˈsɪməˌleɪt
+microchip|n|شريحة إلكترونية|ˈmaɪkroʊˈtʃɪp
+reside|v|يقيم|rɪˈzaɪd
+annihilate|v|يبيد|əˈnaɪəˌleɪt
+relevance|n|صلة|ˈrɛləvəns
+substitute|v|يستبدل|ˈsʌbstəˌtut
+obstruct|v|يعيق|əbˈstrʌkt
+avert|v|يتفادى|əˈvɝt
+accumulate|v|يراكم|əˈkjumjəˌleɪt
+legacy|n|إرث|ˈlɛɡəsi
+earthquake|n|زلزال|ˈɝθˌkweɪk
+set off|v|ينطلق|sɛt ɔf
+dire|adj|وخيم|daɪr
+solidarity|n|تضامن|ˌsɑləˈdɛrəti
+bribery|n|رشوة|ˈbraɪbɚi
+callous|adj|قاسي القلب|ˈkæləs
+enigmatic|adj|لغزي|ˌɛnɪɡˈmætɪk
+panacea|n|علاج شامل|ˌpænəˈsiə
+indebted|adj|مدين|ɪnˈdɛtɪd
+package holiday|n|رحلة شاملة|ˈpækədʒ ˈhɑləˌdeɪ
+fall through|v|يفشل|fɔl θru
+impetuous|adj|اندفاعي|ɪmˈpɛtʃwəs`.split("\n").map(l=>{const p=l.split("|");return{w:p[0],pos:POS[p[1]]||"noun",ar:p[2],ipa:"/"+p[3]+"/"}});
+const DAY=864e5,INT=[1,2,4,7,14];
+const BL=BANK.filter(b=>!ALL[b.w]);BL.forEach(b=>{ALL[b.w]={w:b.w,ipa:b.ipa,pos:b.pos,def:"",ar:b.ar,e1:"",e2:""}});POOL=Object.keys(ALL);
+// Definitions + examples: word:[definition, example 1, example 2 (used for the blank)]
+const DX={
+"scrap":["to cancel or get rid of something","The council decided to scrap the old bus route.","They had to scrap the whole plan after the budget cuts."],
+"protagonist":["the main character in a story, film or play","The protagonist of the novel is a young nurse.","Viewers quickly grow attached to the protagonist."],
+"enforce":["to make sure that a rule or law is obeyed","Police officers enforce the traffic laws.","The school struggles to enforce its uniform policy."],
+"pledge":["to make a serious promise to do something","The company pledged to reduce its carbon emissions.","Leaders pledged more money for education."],
+"seminar":["a small class where a topic is discussed in detail","I attended a seminar on climate policy.","The professor leads a weekly seminar for graduate students."],
+"rational":["based on reason and clear thinking rather than emotion","Try to make a rational decision, not an emotional one.","There is a rational explanation for the noise."],
+"subsidize":["to pay part of the cost of something to help keep prices low","The government subsidizes public transport.","Some countries subsidize farmers to protect food supplies."],
+"arduous":["difficult and tiring, needing a lot of effort","They began the arduous climb up the mountain.","Training for a marathon is an arduous process."],
+"epidemic":["a disease that spreads quickly among many people","The city faced a flu epidemic last winter.","Obesity is now described as an epidemic in many countries."],
+"debtor":["a person or organization that owes money","The bank contacted every debtor about late payments.","A debtor must repay the loan within the agreed time."],
+"online":["connected to or done through the internet","More students are taking online courses.","Online shopping has changed how we buy things."],
+"destiny":["the events that will happen to someone in the future, as if fixed in advance","She believed it was her destiny to become a doctor.","People should shape their own destiny."],
+"magnitude":["the great size or importance of something","Nobody understood the magnitude of the problem.","The earthquake had a magnitude of 6.2."],
+"infer":["to reach a conclusion from evidence rather than direct statements","From her tone, I could infer that she was upset.","We can infer the cause from the data."],
+"tenet":["a basic principle that a belief or system is based on","Honesty is a central tenet of the profession.","Equality is a key tenet of the constitution."],
+"hail":["to describe someone or something publicly as very good","Critics hailed the film as a masterpiece.","The discovery was hailed as a breakthrough."],
+"innovate":["to introduce new ideas or methods","Companies must innovate to stay competitive.","Small startups often innovate faster than big firms."],
+"collude":["to secretly cooperate with others in order to cheat","The firms were accused of colluding to fix prices.","Officials colluded with criminals to hide the evidence."],
+"wrath":["extreme anger","He feared the wrath of his employer.","The decision drew the wrath of local residents."],
+"propel":["to push something forward with force","Strong winds propelled the boat across the bay.","Social media helped propel the band to fame."],
+"obliterate":["to destroy something completely so nothing remains","The storm obliterated the small fishing village.","Heavy rain obliterated the footprints on the path."],
+"demise":["the end or failure of something","Online shopping led to the demise of many bookshops.","Nobody expected the sudden demise of the company."],
+"wireless":["working without wires or cables","I bought a wireless keyboard for my laptop.","Wireless networks are available across the campus."],
+"peril":["serious danger","The hikers were in great peril during the storm.","Ignoring the warning put the whole team in peril."],
+"minimize":["to reduce something to the smallest possible amount","Good planning helps minimize risk.","We tried to minimize the noise during the exams."],
+"wind turbine":["a tall machine with blades that turns wind into electricity","The farm installed a wind turbine to cut its energy bills.","Each wind turbine can power hundreds of homes."],
+"empire":["a group of countries or regions ruled by one government","The Roman empire once stretched across Europe.","The empire collapsed after years of war."],
+"contemplation":["deep and quiet thought about something","She spent the evening in quiet contemplation.","After long contemplation, he accepted the offer."],
+"indifference":["a lack of interest or concern","His indifference to the results surprised everyone.","Public indifference makes reform difficult."],
+"entitle":["to give someone the right to have or do something","A ticket entitles you to free entry to the museum.","Citizens are entitled to vote at eighteen."],
+"make headway":["to make progress, especially when it is difficult","We are finally starting to make headway on the project.","It is hard to make headway without enough funding."],
+"retain":["to keep something rather than lose it","Good pay helps companies retain skilled workers.","I find it hard to retain new vocabulary."],
+"sufficiency":["the state of having enough of something","The country aims for food sufficiency by 2030.","Energy sufficiency reduces dependence on imports."],
+"editorial":["a newspaper article that gives the opinion of the editor","The editorial criticized the new tax plan.","She wrote an editorial about school funding."],
+"disclose":["to reveal information that was secret or private","The firm refused to disclose its profits.","Doctors must not disclose patient details."],
+"backpacker":["a traveler who carries luggage in a rucksack and travels cheaply","The hostel was full of young backpackers.","Many backpackers spend months exploring Asia."],
+"look up to":["to respect and admire someone","Children often look up to their older siblings.","I look up to teachers who inspire their students."],
+"incentive":["something that encourages people to do something","Tax cuts are an incentive to save money.","Students need an incentive to keep studying."],
+"leverage":["power or influence that helps you get what you want","A strong brand gives the company leverage in negotiations.","Workers have little leverage during a recession."],
+"creditor":["a person or organization that is owed money","The company paid its creditors on time.","Creditors demanded immediate payment of the debt."],
+"exponential":["increasing faster and faster at a rapid rate","The city saw exponential growth in population.","Online users have risen at an exponential rate."],
+"reptile":["a cold-blooded animal with scaly skin, such as a snake","The zoo has a large reptile house.","A lizard is a small reptile found in warm places."],
+"adversary":["an opponent in a competition or conflict","The two companies have long been adversaries.","He treated his adversary with respect."],
+"avow":["to state openly and firmly","She avowed her loyalty to the team.","He avowed that he had never lied to them."],
+"governance":["the way an organization or country is managed and controlled","Good governance builds public trust.","The report criticized weak governance in the company."],
+"proactive":["acting in advance to deal with problems before they happen","Be proactive and ask for feedback early.","A proactive approach can prevent many accidents."],
+"spate":["a sudden series of similar events","There has been a spate of burglaries in the area.","The city faced a spate of power cuts last week."],
+"outsourcing":["paying another company to do work for your business","Outsourcing customer service reduced costs.","Many firms rely on outsourcing to manage their workload."],
+"stimulus":["something that causes a reaction or encourages activity","The tax cut was a stimulus for the economy.","Bright colors act as a stimulus for babies."],
+"come to terms with":["to accept a difficult situation","It took him months to come to terms with the loss.","She is learning to come to terms with her new life."],
+"conceivable":["possible to imagine or believe","It is conceivable that prices will fall next year.","Every conceivable solution was tried."],
+"look after":["to take care of someone or something","She has to look after her younger brother.","Please look after my plants while I am away."],
+"accumulation":["a gradual increase in the amount of something","The accumulation of waste is a serious problem.","Years of accumulation of savings gave them security."],
+"liaison":["communication and cooperation between groups or people","She acts as a liaison between the staff and management.","Close liaison between hospitals saves lives."],
+"castigate":["to criticize someone very severely","The press castigated the minister for his mistakes.","The coach castigated the team after the loss."],
+"ubiquitous":["seeming to be present everywhere","Smartphones are ubiquitous in modern life.","Coffee shops have become ubiquitous in the city."],
+"expansion":["the process of becoming larger in size or amount","The airport is planning a major expansion.","Rapid expansion caused problems for the company."],
+"surveillance camera":["a camera used to watch a place for security","A surveillance camera recorded the whole incident.","The shop installed a surveillance camera at the entrance."],
+"optimal":["the best or most suitable possible","Sleep is essential for optimal performance.","Plants need optimal conditions to grow well."],
+"deviate":["to move away from a normal or expected course","Pilots must not deviate from the approved route.","The results deviate slightly from our predictions."],
+"malnutrition":["a serious health problem caused by not eating enough healthy food","Malnutrition affects millions of children worldwide.","Poverty is a leading cause of malnutrition."],
+"embody":["to represent an idea or quality perfectly","She embodies the spirit of the school.","The statue embodies freedom and hope."],
+"pose":["to create a problem, danger or question","Climate change poses a threat to coastal cities.","Your question poses an interesting challenge."],
+"solar panel":["a flat device that turns sunlight into electricity","They put a solar panel on the roof of the house.","Each solar panel produces enough power for a few lights."],
+"enforcement":["the act of making sure that people obey a law or rule","Strict enforcement reduced speeding on the highway.","Weak enforcement allows many companies to ignore the rules."],
+"cut down on":["to reduce the amount of something","The doctor told him to cut down on sugar.","We need to cut down on plastic waste."],
+"squalor":["very dirty and unpleasant conditions caused by poverty","Families were living in squalor.","The report described the squalor of the old camp."],
+"astronomy":["the scientific study of stars, planets and space","He studied astronomy at university.","Astronomy has changed how we see the universe."],
+"hypothetical":["based on an imagined situation rather than a real one","Let us discuss a hypothetical example.","The risk is purely hypothetical at this stage."],
+"brutal":["extremely cruel or harsh","The winter that year was brutal.","The film shows the brutal reality of war."],
+"surmount":["to overcome a difficulty or obstacle","She had to surmount many obstacles to succeed.","Language barriers can be surmounted with practice."],
+"reinforcement":["extra support or strength added to something","The army called for reinforcement.","Positive reinforcement helps children learn faster."],
+"disrupt":["to interrupt something so it cannot continue normally","Heavy snow disrupted train services.","Noise from the road can disrupt your sleep."],
+"incorporate":["to include something as part of a larger whole","The designer incorporated recycled materials into the building.","Try to incorporate exercise into your daily routine."],
+"skim":["to read quickly to get the main idea","I skimmed the article before the meeting.","Skim the text first, then read it carefully."],
+"lethal":["able to cause death","A lethal dose of the drug was found.","The virus can be lethal for elderly patients."],
+"interpretation":["an explanation of the meaning of something","There are different interpretations of the poem.","Her interpretation of the data was convincing."],
+"futile":["having no chance of success","All efforts to save the building were futile.","It is futile to argue with him."],
+"reticent":["unwilling to speak openly about your thoughts","He was reticent about his past.","Many students are reticent in large classes."],
+"demonstrate":["to show clearly that something is true","The experiment demonstrates how plants grow toward light.","Research demonstrates the benefits of regular exercise."],
+"engagement":["the act of being involved or interested in something","Student engagement improves when lessons are practical.","The brand focuses on engagement with its online audience."],
+"distribution":["the way something is shared or spread among people or places","The charity handles the distribution of food to villages.","Wealth distribution differs greatly between countries."],
+"discourse":["serious written or spoken discussion of a subject","Public discourse on health has become more open.","The article contributes to academic discourse on education."],
+"incidence":["how often something happens, especially a disease or crime","The incidence of asthma has risen in cities.","Better lighting reduced the incidence of street crime."],
+"milestone":["an important stage or event in a process","Graduating was a major milestone in her life.","The company reached a milestone with its millionth customer."],
+"equilibrium":["a state in which opposing forces are balanced","Prices return to equilibrium when supply meets demand.","The ecosystem lost its equilibrium after the species vanished."],
+"presuppose":["to assume something is true before proving it","Your argument presupposes that everyone has internet access.","The question presupposes a level of prior knowledge."],
+"dubious":["not certain to be good, true or honest","The website made dubious claims about the product.","I am dubious about the value of the course."],
+"accelerate":["to happen or make something happen faster","Technology has accelerated the pace of change.","The car accelerated as it left the city."],
+"publicity":["attention given to someone or something by the media","The event received a lot of publicity.","Good publicity can help a small business grow."],
+"corroborate":["to support a statement or theory with additional evidence","Two witnesses corroborated his story.","Further research corroborates these findings."],
+"increasingly":["more and more as time goes on","Cities are increasingly crowded.","People are increasingly worried about privacy."],
+"intertwine":["to be closely connected or twisted together","The two stories intertwine in the final chapter.","Economic and political issues often intertwine."],
+"transparent":["easy to see through, or open and honest","The company promised to be transparent about its finances.","The glass is almost completely transparent."],
+"assumption":["something you accept as true without checking","We made the assumption that the shop would be open.","The plan rests on a risky assumption."],
+"venture":["a new business project that involves some risk","Her first venture was a small bakery.","The joint venture failed within two years."],
+"suffice":["to be enough for a purpose","A short email will suffice.","One example should suffice to make the point."],
+"adjust":["to change something slightly to make it fit or work better","It takes time to adjust to a new country.","You can adjust the screen brightness in the settings."],
+"meet the demand":["to produce or supply as much as people want","The factory expanded to meet the demand.","Farmers struggle to meet the demand for organic food."],
+"pompous":["showing too much self-importance in a way that annoys others","The pompous speaker bored the audience.","His pompous manner made him unpopular."],
+"chronicle":["a written record of events in the order they happened","The book is a chronicle of the war years.","She kept a chronicle of her travels."],
+"fortitude":["courage and strength in facing pain or difficulty","She faced the illness with great fortitude.","Long journeys demand patience and fortitude."],
+"bleak":["without hope or comfort, or cold and empty","The future looked bleak for the town.","We walked across the bleak, windy hills."],
+"inadvertently":["without intending to","I inadvertently deleted the file.","He inadvertently revealed the secret."],
+"cultivate":["to prepare land for growing, or to develop a quality or skill","Farmers cultivate rice along the river.","It takes effort to cultivate good habits."],
+"synchronize":["to make things happen at the same time or speed","The app will synchronize your files across devices.","Dancers must synchronize their movements."],
+"consume":["to eat, drink or use up something","Cars consume large amounts of fuel.","People in cities consume more energy than rural families."],
+"vengeful":["wanting to hurt someone because they hurt you","The vengeful king punished his enemies.","She was too vengeful to forgive them."],
+"determination":["a strong will to continue despite difficulties","Her determination helped her pass the exam.","He showed great determination during training."],
+"tactful":["careful not to upset or offend people","She gave a tactful answer to the difficult question.","It is better to be tactful when giving criticism."],
+"reprisal":["an act of harm done in return for a harm received","Workers feared reprisal for speaking out.","The attack was seen as a reprisal for earlier events."],
+"rampage":["a period of wild and violent behavior","Angry fans went on a rampage after the match.","The storm left a rampage of damage across the coast."],
+"persist":["to continue doing something despite difficulty","If the pain persists, see a doctor.","She persisted with her studies despite many setbacks."],
+"campus":["the land and buildings of a university or college","The campus has a large library and a sports center.","Many students live on campus in their first year."],
+"robustness":["the quality of being strong and able to withstand problems","Tests proved the robustness of the new bridge.","The robustness of the economy surprised experts."],
+"distance learning":["education in which students study away from a school or campus","Distance learning allows people to study while working.","She completed her degree through distance learning."],
+"haven":["a safe and peaceful place","The park is a haven for wildlife in the city.","The island became a haven for artists."],
+"drastically":["in an extreme way with serious effects","Prices fell drastically after the crisis.","The new law drastically changed the industry."],
+"recount":["to tell a story or describe events","He recounted the story of his trip to the class.","Survivors recounted what they had seen."],
+"pedestrian":["a person who is walking, especially on a road","The street is closed to cars to protect each pedestrian.","A pedestrian was hurt near the crossing."],
+"lineage":["the line of ancestors from whom a person descends","He can trace his lineage back to a famous poet.","The family is proud of its royal lineage."],
+"literacy":["the ability to read and write","Literacy rates have risen sharply in the last decade.","Programs focus on adult literacy."],
+"conscientious":["careful and thorough in doing your work","She is a conscientious student who never misses a deadline.","A conscientious nurse checks every detail."],
+"geology":["the study of rocks and the structure of the earth","He studied geology to understand how mountains form.","Geology helps predict where earthquakes may happen."],
+"as a result":["because of what has just been mentioned","It rained all week. As a result, the event was cancelled.","Sales dropped and, as a result, several jobs were lost."],
+"displace":["to force people to leave their home, or to take the place of something","The floods displaced thousands of families.","Digital media may displace printed books."],
+"turn out":["to happen in a particular way or prove to be something","The weather turned out to be perfect.","I hope everything will turn out well."],
+"circulation":["the number of copies a newspaper sells, or the movement of blood","The newspaper has a daily circulation of fifty thousand.","Exercise improves circulation."],
+"strain":["pressure that makes something difficult to bear","The long hours put a strain on his health.","Rapid growth places a strain on public services."],
+"diversify":["to add variety, especially in products or income","The country is trying to diversify its economy.","Farmers diversify to reduce their risks."],
+"arbitrate":["to settle a disagreement as an independent judge","A neutral expert will arbitrate between the two sides.","The court agreed to arbitrate the dispute."],
+"breakdown":["a failure of a machine or system to work","A breakdown on the motorway caused long delays.","There was a breakdown in communication between the teams."],
+"reservoir":["a large natural or artificial lake used to store water","The reservoir supplies drinking water to the whole city.","Water levels in the reservoir fell during the drought."],
+"flawless":["perfect, with no mistakes or faults","She gave a flawless performance.","His English was almost flawless."],
+"malicious":["intended to hurt or upset someone","Someone spread malicious rumors about her.","The fire was a malicious act."],
+"imprisonment":["the state of being kept in prison","The judge sentenced him to five years of imprisonment.","Imprisonment does not always reduce crime."],
+"conduct":["to organize and carry out an activity","Scientists conducted a survey of five hundred families.","We will conduct the interviews next week."],
+"indulge":["to allow yourself to enjoy something, often too much","On holiday, we indulge in long breakfasts.","It is fine to indulge occasionally."],
+"correlation":["a connection between two things that change together","There is a strong correlation between income and education.","The study found no correlation between the two factors."],
+"compulsory":["required by a rule or law","School is compulsory for children under sixteen.","Wearing a seat belt is compulsory."],
+"expenditure":["the total amount of money spent","Government expenditure on health has increased.","We need to reduce our monthly expenditure."],
+"initiate":["to start something such as a process or plan","The mayor initiated a recycling program.","Either side can initiate the discussion."],
+"drawback":["a disadvantage that makes something less attractive","The main drawback of the plan is its cost.","Every method has some drawback."],
+"fertile":["able to produce good crops or many offspring","The valley has fertile soil.","The area is fertile ground for new ideas."],
+"deduce":["to reach a conclusion using logic and known facts","Detectives deduced the time of the crime from the evidence.","From the clues, we can deduce who was there."],
+"polarization":["a division into two sharply opposed groups","Polarization makes political compromise harder.","Social media increases the polarization of public opinion."],
+"implicit":["suggested without being said directly","There was an implicit warning in his words.","She gave implicit approval by staying silent."],
+"regulatory":["relating to rules that control an industry or activity","A regulatory body checks food safety.","The firm faced regulatory pressure over its prices."],
+"subjective":["based on personal feelings rather than facts","Taste in music is highly subjective.","A subjective opinion should not be treated as proof."],
+"accentuate":["to make something more noticeable","The dark frame accentuates the bright colors in the painting.","The crisis accentuated social differences."],
+"frugal":["careful with money and avoiding waste","She led a frugal life and saved every month.","Frugal households cook at home more often."],
+"keep up with":["to stay at the same level or speed as someone or something","It is hard to keep up with the latest technology.","Salaries have not been able to keep up with prices."],
+"paparazzi":["photographers who follow famous people to take pictures","The paparazzi waited outside the hotel for hours.","Actors often complain about the paparazzi."],
+"gross domestic product":["the total value of goods and services a country produces","Gross domestic product grew by two percent last year.","Economists use gross domestic product to measure growth."],
+"heritage":["the traditions and buildings passed down from the past","The old town is a world heritage site.","We must protect our cultural heritage."],
+"burglary":["the crime of breaking into a building to steal","Police are investigating a burglary on Main Street.","Good locks can prevent a burglary."],
+"cybersecurity":["the protection of computer systems from online attacks","Banks invest heavily in cybersecurity.","Strong passwords are a basic part of cybersecurity."],
+"corruption":["dishonest behavior by people in power, often involving bribes","The minister resigned over corruption charges.","Corruption damages public trust in institutions."],
+"emission":["the release of gas or heat into the air","The city wants to reduce carbon emission from cars.","Factory emissions are strictly monitored."],
+"unravel":["to come apart, or to solve something complicated","The sweater began to unravel at the sleeve.","Detectives worked to unravel the mystery."],
+"cyberattack":["an attempt to damage or steal data from computer systems","A cyberattack shut down the hospital’s network.","Banks invest heavily to defend against a cyberattack."],
+"deem":["to consider or judge something in a particular way","The area was deemed unsafe for children.","The court deemed the contract invalid."],
+"distort":["to change something so that it is no longer accurate","Media bias can distort the facts.","The old mirror distorts your reflection."],
+"jeopardize":["to put something at risk of harm or failure","Cutting staff could jeopardize the project.","Smoking may jeopardize your health."],
+"disillusioned":["disappointed because something is not as good as you believed","Many voters feel disillusioned with politics.","She became disillusioned after years of unfair treatment."],
+"beneficiary":["a person or group that receives help or an advantage","The charity was the main beneficiary of the sale.","Young families are the main beneficiary of the new policy."],
+"deprive":["to take something important away from someone","Lack of sleep can deprive you of energy.","No child should be deprived of an education."],
+"supply chain":["the network of steps that moves a product from maker to buyer","The storm disrupted the global supply chain.","Companies are making their supply chain more transparent."],
+"account for":["to make up a certain amount, or to explain a cause","Tourism accounts for ten percent of the economy.","How do you account for the sudden drop in sales?"],
+"shareholder":["a person who owns shares in a company","Shareholders voted to approve the merger.","Every shareholder receives a yearly report."],
+"absorb":["to take in a liquid, energy or information","Plants absorb carbon dioxide from the air.","Children absorb new languages quickly."],
+"pretext":["a false reason given to hide the real one","He left early on the pretext of a headache.","The invasion was launched under a false pretext."],
+"sporadic":["happening only occasionally, not regularly","There were sporadic outbreaks of violence.","Rain in the desert is sporadic."],
+"prerequisite":["something that must exist or be done before something else","Maths is a prerequisite for this course.","Trust is a prerequisite for any strong team."],
+"whereby":["by which, used to describe a system or arrangement","They introduced a system whereby citizens vote online.","There is an agreement whereby both sides share the costs."],
+"latitude":["freedom to act or choose, or a position north or south of the equator","Teachers are given latitude in how they teach.","The city lies at a latitude of 26 degrees north."],
+"step down":["to leave an important job or position","The director will step down at the end of the year.","He chose to step down after the scandal."],
+"fraud":["the crime of tricking people to gain money illegally","He was arrested for credit card fraud.","Insurance fraud costs companies billions."],
+"discretion":["the freedom to decide, or careful and private behaviour","Managers have discretion over small expenses.","Please handle this matter with discretion."],
+"behalf":["used in on behalf of: acting for someone else","She spoke on behalf of the whole class.","I am writing on behalf of my employer."],
+"bankrupt":["unable to pay debts and legally declared so","The airline went bankrupt last year.","Poor management left the company bankrupt."],
+"tsunami":["a huge sea wave caused by an earthquake under the sea","A tsunami warning was issued along the coast.","The tsunami destroyed many coastal villages."],
+"comprise":["to consist of or be made up of","The committee comprises ten members.","The course comprises six units."],
+"renowned":["famous and respected for something","She is a renowned expert on climate change.","The city is renowned for its universities."],
+"solemn":["serious and formal, not joking","The judge spoke in a solemn voice.","They stood in solemn silence for a minute."],
+"shortage":["a situation when there is not enough of something","The country faces a serious water shortage.","A shortage of nurses is affecting care."],
+"repercussion":["an unwanted result that follows an action","The decision had serious repercussions for local jobs.","He did not think about the repercussions of his words."],
+"lecturer":["a teacher at a university","The lecturer explained the theory with examples.","She works as a lecturer in economics."],
+"vigor":["physical or mental energy and strength","He argued his case with great vigor.","Regular exercise restores your vigor."],
+"refine":["to improve something by making small changes","Scientists continue to refine the method.","She spent weeks trying to refine her essay."],
+"amenities":["useful facilities that make a place comfortable","The hotel offers modern amenities such as a gym and pool.","The town lacks basic amenities like parks."],
+"magnify":["to make something look bigger, or make it worse","A microscope can magnify small objects.","Social media can magnify small problems."],
+"overcrowding":["a situation with too many people in a place","Overcrowding is a serious problem in many prisons.","The city is struggling with overcrowding on public transport."],
+"dividend":["a payment a company makes to its shareholders","The company paid a larger dividend this year.","Investors hope for a steady dividend."],
+"dosage":["the amount of medicine you should take","Do not exceed the recommended dosage.","The doctor adjusted her dosage."],
+"competence":["the ability to do something well","Her competence impressed the interviewers.","Teachers need both knowledge and professional competence."],
+"countermeasure":["an action taken to reduce or stop a danger","The government introduced countermeasures against inflation.","Simple countermeasures can reduce the risk of fire."],
+"with regard to":["used to say what you are talking about","With regard to your request, we need more time.","She has strong views with regard to education."],
+"disseminate":["to spread information widely","Schools disseminate safety advice to parents.","The internet helps disseminate news quickly."],
+"bachelor":["a man who has never married, or a first university degree","He remained a bachelor until he was fifty.","She holds a bachelor degree in biology."],
+"disparity":["a big and often unfair difference between things","There is a large disparity between rich and poor areas.","The disparity in pay between men and women is shrinking."],
+"lapse":["a short failure of memory or attention, or a period of time passing","A lapse in concentration caused the accident.","After a lapse of ten years, they met again."],
+"amendment":["a change made to a law or document","Parliament passed an amendment to the law.","The amendment gives workers more rights."],
+"recession":["a period when the economy shrinks and many people lose jobs","The country entered a recession last year.","Many shops closed during the recession."],
+"job security":["the likelihood that you will keep your job","Many graduates value job security above high pay.","Government work often offers good job security."],
+"set up":["to start a business or organization","She plans to set up her own company.","They set up a fund to help flood victims."],
+"allocate":["to give something to a person or purpose in a planned way","The city will allocate more money to schools.","We must allocate our time carefully."],
+"take into account":["to consider something when making a decision","The judge will take into account his age.","You should take into account the cost of travel."],
+"fallacy":["a false belief or a mistake in reasoning","It is a fallacy that money brings happiness.","His argument rests on a common fallacy."],
+"pass away":["to die, said in a gentle way","Her grandfather passed away last spring.","He wished to pass away peacefully at home."],
+"conundrum":["a confusing problem that is hard to solve","Choosing between two good jobs is a real conundrum.","Scientists face a conundrum in explaining the data."],
+"ominous":["suggesting that something bad will happen","Dark clouds gathered in an ominous sky.","There was an ominous silence in the room."],
+"supervisor":["a person who watches over workers or students and checks their work","My supervisor approved the final report.","The students meet their supervisor every week."],
+"perilous":["very dangerous","They made a perilous journey across the desert.","The mountain path was narrow and perilous."],
+"deforestation":["the cutting down of large areas of forest","Deforestation destroys the homes of many animals.","The government is trying to slow deforestation."],
+"discriminate":["to treat people unfairly because of who they are, or to see a difference","It is illegal to discriminate on the basis of age.","Children learn to discriminate between sounds early."],
+"nostalgia":["a warm feeling when thinking about the past","Old photos filled him with nostalgia.","She felt nostalgia for her school days."],
+"alter":["to change something, usually slightly","We had to alter our plans because of the rain.","The tailor will alter the dress to fit you."],
+"flood":["a large amount of water covering dry land","The flood destroyed hundreds of homes.","Heavy rain caused a flood in the valley."],
+"famine":["a severe lack of food in a region, causing hunger and death","A famine struck the region after the drought.","Aid agencies worked to prevent famine."],
+"impulsive":["acting suddenly without thinking about the results","It was an impulsive decision to quit.","Impulsive shoppers often spend too much."],
+"haphazard":["done without any plan or order","The books were piled in a haphazard way.","His haphazard approach led to many errors."],
+"prolific":["producing a lot of work, ideas or results","She is a prolific writer with forty novels.","The artist was prolific in his later years."],
+"tribute":["something said or done to show respect and thanks","Fans left flowers as a tribute to the singer.","The speech was a moving tribute to her teachers."],
+"ingenuity":["skill in finding clever new ways to solve problems","The engineers solved it with great ingenuity.","Human ingenuity has produced many useful inventions."],
+"parameter":["a limit or fixed factor that shapes how something is done","The study set clear parameters for the experiment.","Cost is an important parameter in the design."],
+"vulnerability":["the state of being easily hurt or attacked","The report exposed the system’s vulnerability to attack.","Poor children face greater vulnerability to illness."],
+"obsession":["a thought or interest that fills your mind too much","Her obsession with winning cost her friends.","His obsession with cleanliness worried his family."],
+"liability":["legal responsibility, or something that causes problems","The company accepted liability for the damage.","A weak defense is a liability to the team."],
+"blueprint":["a detailed plan for how to do or build something","The architect showed us the blueprint of the house.","This law is a blueprint for future reform."],
+"redundancy":["the loss of a job because it is no longer needed","Hundreds of workers faced redundancy after the closure.","Redundancy payments helped him through the hard months."],
+"undertake":["to begin a task or take responsibility for it","The team will undertake a major research project.","She agreed to undertake the training of new staff."],
+"contrive":["to plan or create something cleverly, often with effort","They contrived a way to cross the river.","He contrived to meet her at the station."],
+"sensationalism":["a style of reporting that shocks people to attract attention","Critics blame sensationalism for spreading fear.","The newspaper is known for sensationalism, not facts."],
+"relic":["an old object that remains from the past","The museum displays relics from ancient Egypt.","The old castle is a relic of medieval times."],
+"malfunction":["a failure of a machine to work correctly","A malfunction forced the plane to land early.","The printer had a malfunction this morning."],
+"inherently":["in a natural and permanent way","Some sports are inherently dangerous.","The plan is not inherently bad, just expensive."],
+"recruitment":["the process of finding and hiring new people","The firm has started the recruitment of new engineers.","Online recruitment has made hiring faster."],
+"protocol":["an official set of rules for how to behave or act","Doctors must follow strict safety protocol.","The visit followed diplomatic protocol."],
+"rampant":["spreading quickly and in an uncontrolled way","Corruption was rampant in the city.","Rumours were rampant after the announcement."]
+};
+for(const w in DX)if(ALL[w]){const x=DX[w];ALL[w].def=x[0];ALL[w].e1=x[1];ALL[w].e2=x[2]}
+const def=()=>({gen:{},level:null,off:0,seen:0,done:[],streak:0,rev:{},revDay:-1,ar:true,vw:null,acc:"en-US"});
+let S;try{S=Object.assign(def(),JSON.parse(localStorage.getItem("lexi")||"{}"))}catch(e){S=def()}
+if(S.level&&S.level!=="B2")S=def();S.level="B2";S.ar=true;
+const save=()=>{try{localStorage.setItem("lexi",JSON.stringify(S))}catch(e){}};
+// Anti-cheat: clock can never move backwards (max-seen timestamp is persisted)
+function now(){const t=Math.max(Date.now(),S.seen);S.seen=t;return t+S.off*DAY}
+function today(){const d=new Date(now());return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY)}
+const lessons=()=>(LV[S.level]||[]).map(l=>l.map(O)).concat((S.gen&&S.gen[S.level])||[]).concat(CH);
+function reg(){Object.values(S.gen||{}).forEach(L=>L.forEach(d=>d.forEach(w=>ALL[w.w]=w)));POOL=Object.keys(ALL)}reg();
+const gs=new Set();Object.values(S.gen||{}).forEach(L=>L.forEach(d=>d.forEach(w=>gs.add(w.w))));const BL2=BL.filter(b=>!gs.has(b.w)),CH=[];for(let i=0;i+5<=BL2.length;i+=5)CH.push(BL2.slice(i,i+5).map(b=>ALL[b.w]));
+const rng=s=>()=>(s=(s*1664525+1013904223)%4294967296)/4294967296;
+const shuf=(a,seed)=>{a=[...a];const r=rng(seed);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const isPh=w=>/[\s-]/.test(w);
+const stem=w=>isPh(w)?w:w.slice(0,Math.max(w.length-2,4));
+const blank=(s,w)=>s.replace(new RegExp("\\b"+stem(w)+"\\w*","i"),"_____");
+const say=w=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w),v=speechSynthesis.getVoices().find(x=>x.lang==="en-US"||x.lang==="en_US");if(v)u.voice=v;u.lang="en-US";u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+const learnedToday=()=>{const l=S.done[S.done.length-1];return l&&l.day===today()};
+const dueList=()=>Object.keys(S.rev).filter(w=>ALL[w]&&S.rev[w].due<=today()).sort((a,b)=>S.rev[a].due-S.rev[b].due);
+const needReview=()=>dueList().length>0&&S.revDay!==today();
+const streak=()=>{const l=S.done[S.done.length-1];return l&&l.day>=today()-1?S.streak:0};
+const learnedWords=()=>S.done.flatMap(d=>d.words);
+let ui={v:"home",i:0},T=null,R=null;
+const app=()=>document.getElementById("app");
+function go(v,x){ui=Object.assign({v,i:0},x||{});render()}
+function ring(n,m){return `<svg width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="54" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="65" cy="65" r="54" fill="none" stroke="var(--ok)" stroke-width="9" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="${339.3*(1-n/m)}" transform="rotate(-90 65 65)" style="animation:ring 1.2s ease-out"/><text x="65" y="73" text-anchor="middle" font-family="Fraunces,serif" font-size="28" fill="var(--ink)">${n}/${m}</text></svg>`}
+function render(){
+  const mast=Object.values(S.rev).filter(r=>r.b>=4).length;
+  document.getElementById("stats").innerHTML=[[streak(),"Streak"],[S.done.length,"Days done"],[learnedWords().length,"Words"],[mast,"Mastered"]].map(s=>{const f=s[1]==="Streak"&&s[0]>=5;return `<div class="stat${f?" fire":""}">${f?`<i class="ember" style="--x:-14px"></i><i class="ember" style="--x:12px;animation-delay:.6s"></i><i class="ember" style="--x:2px;animation-delay:1.2s"></i>`:""}<b>${f?`<span class="flame">🔥</span> `:""}${s[0]}</b><span>${s[1]}</span></div>`}).join("");
+  const tabs=[["home","Today"],["bank","Word bank"]];
+  document.getElementById("nav").innerHTML=S.level?tabs.map(t=>`<button class="${(ui.v===t[0]||(t[0]==="home"&&ui.v!=="bank"))?"on":""}" onclick="go('${t[0]}')">${t[1]}</button>`).join(""):"";
+  const f={home,learn,test,review,bank}[ui.v];app().innerHTML=`<div class="in">${f()}</div>`;save();devPanel();
+  if(ui.v==="test"&&T){const g=document.getElementById(T.ph==="type"?"ti":T.ph==="write"?"ta":"_");if(g)g.focus()}
+}
+function home(){
+  if(T){ui.v="test";return test()}
+  if(R){ui.v="review";return review()}
+  const L=lessons(),n=S.done.length;
+  const prog=`<div class="bar" style="margin-top:22px"><div style="width:${n/L.length*100}%"></div></div><p class="mut" style="margin:6px 0 0">${n} of ${L.length} days \u00b7 your year of words</p>`;
+  if(learnedToday()){const d=new Date(),mid=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d,h=Math.floor(mid/36e5),m=Math.floor(mid%36e5/6e4);
+    return `<div class="card center"><div class="pop">${ring(5,5)}</div><h2 style="font-size:28px;margin:10px 0 4px">Today’s mission is complete</h2><p class="mut">Five words locked in. Rest your mind — they’ll come back for review tomorrow.</p><div class="row" style="justify-content:center;margin:14px 0 0">${S.done[S.done.length-1].words.map(x=>`<span class="tag">${x}</span>`).join("")}</div><div class="lock">🔒 Next 5 words unlock at midnight (<span id="cd">${h}h ${m}m</span>)</div>${prog}</div>`}
+  if(n>=L.length)return `<div class="card center"><h2>You’ve completed a full year in ${S.level} 🎉</h2><p class="mut">${L.length*5} words learned. Keep reviewing to make them permanent.</p></div>`;
+  if(needReview()){const k=dueList().length;return `<div class="card"><span class="tag">Step 1 · Review</span><h2 style="font-size:28px;margin:12px 0 6px">${k} word${k>1?"s":""} to review</h2><p class="mut">A quick recall check on earlier words comes first. Then today’s new five unlock.</p><button class="btn" onclick="startReview()">Start review</button>${prog}</div>`}
+    return `<div class="card"><span class="tag">Day ${n+1}</span><h2 style="font-size:28px;margin:12px 0 6px">Your 5 new words are ready</h2><p class="mut">Read each card, then pass the full test to complete the day: 10 questions, 5 words typed from memory, and 3 sentences of your own.</p><button class="btn" onclick="go('learn')">Start learning</button>${prog}</div>`;
+}
+function wordHTML(w,full){return `<div class="row sp"><span class="tag">${w.pos}</span><div class="row"><button class="ico" aria-label="Listen" onclick="say('${w.w}')">🔊 Listen</button></div></div><div class="row" style="align-items:baseline;gap:14px;margin:10px 0 6px"><div class="word serif" style="margin:0">${w.w}</div>${S.ar?`<span class="ar" dir="rtl" style="margin:0;font-size:24px">${w.ar}</span>`:""}</div>${w.ipa?`<div class="ipa">${w.ipa} <span class="mut" style="font-size:12px">US</span></div>`:""}${w.def?`<p class="def">${w.def}.</p>`:""}${w.e1?`<div class="ex">${w.e1}</div>`:""}${w.e2?`<div class="ex">${w.e2}</div>`:""}`}
+function learn(){
+  const ws=lessons()[S.done.length];if(!ws||learnedToday()||needReview()){ui.v="home";return home()}
+  if(!S.vw||S.vw.day!==today())S.vw={day:today(),seen:[]};
+  if(!S.vw.seen.includes(ui.i))S.vw.seen.push(ui.i);save();
+  const all=S.vw.seen.length===5,last=ui.i===4;
+  return `<div class="row sp" style="margin-bottom:14px"><span class="mut">Word ${ui.i+1} of 5</span><div class="dots">${ws.map((_,k)=>`<i class="${k===ui.i?"on":S.vw.seen.includes(k)?"s":""}"></i>`).join("")}</div></div><div class="card" style="perspective:800px">${wordHTML(ws[ui.i])}</div><div class="row sp" style="margin-top:16px"><button class="btn ghost" ${ui.i?"":"disabled"} onclick="ui.i--;render()">← Back</button>${last?`<button class="btn ok" ${all?"":"disabled"} onclick="startTest()">Start the test →</button>`:`<button class="btn" onclick="ui.i++;render()">Next →</button>`}</div>`;
+}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function startTest(){const ws=lessons()[S.done.length],d=today()+(S.att=(S.att||0)+1)*97,seen=[...new Set([...learnedWords(),...ws.map(x=>x.w)])],qs=[];
+  ws.forEach((w,n)=>{
+    const cand=p=>{let c=seen.filter(x=>x!==w.w&&ALL[x]&&ALL[x].pos===w.pos);if(c.length<3)c=c.concat(POOL.filter(x=>x!==w.w&&ALL[x].pos===w.pos&&!c.includes(x)));if(c.length<3)c=c.concat(POOL.filter(x=>x!==w.w&&!c.includes(x)));return shuf(c.filter(x=>ALL[x].ar!==w.ar),d*11+n*7+p).slice(0,3)};
+    qs.push({k:w.e2?"blank":"ar2en",w,o:shuf([{t:w.w,ok:1},...cand(1).map(x=>({t:x}))],d+n)});
+    const cs=cand(2);qs.push(w.def&&cs.every(x=>ALL[x].def)?{k:"def",w,o:shuf([{t:w.def+".",ok:1},...cs.map(x=>({t:ALL[x].def+"."}))],d*3+n)}:{k:"en2ar",w,o:shuf([{t:w.ar,ok:1},...cs.map(x=>({t:ALL[x].ar}))],d*3+n)})});
+  T={ws,ph:"mcq",i:0,sc:0,qs:shuf(qs,d*7+1),ty:shuf(ws,d*5+3),ti:0,ts:0,tw:0,wr:shuf(ws,d*3+2).slice(0,3),wi:0,lock:false};go("test")}
+function test(){
+  if(!T)return home();
+  const N=T.qs.length,res=(h,ok,msg,nx)=>`<div class="card center"><h2 style="font-size:28px">${h}</h2><p class="mut">${ok?msg:"You need a higher score to continue. Take another look at the words and try again."}</p>${ok?`<button class="btn ok" onclick="${nx}">Continue →</button>`:`<div class="row" style="justify-content:center"><button class="btn" onclick="retry()">Try this part again</button><button class="btn ghost" onclick="T=null;go('learn')">Review the words</button></div>`}</div>`;
+  if(T.ph==="mcq"){
+    if(T.i>=N)return res(T.sc+"/"+N+" correct",T.sc>=8,"Solid. Next: type each word from its definition — no choices this time.","T.ph='type';render()");
+    const q=T.qs[T.i];
+    return `<div class="row sp"><span class="mut">Part 1 · Choose the answer</span><span class="mut">${T.i+1}/${N}</span></div><div class="card" id="qc" style="margin-top:12px"><div class="q">${q.k==="blank"?blank(q.w.e2,q.w.w):q.k==="ar2en"?"Which word means “"+esc(q.w.ar)+"”?":"What does “"+esc(q.w.w)+"” mean?"}</div>${q.o.map((o,j)=>`<button class="opt" ${q.k==="en2ar"?'dir="rtl" style="text-align:right"':""} data-j="${j}" ${T.lock?"disabled":""} onclick="pick(${j})">${esc(o.t)}</button>`).join("")}</div>`}
+  if(T.ph==="type"){
+    if(T.ti>=5)return res(T.ts+"/5 typed correctly",T.ts>=4,"Now put three of the words to work in your own sentences.","T.ph='write';render()");
+    const w=T.ty[T.ti];
+    return `<div class="row sp"><span class="mut">Part 2 · Type the word</span><span class="mut">${T.ti+1}/5</span></div><div class="card" style="margin-top:12px"><span class="tag">${w.pos}</span><div class="q">${w.def?w.def+".":"Type the English word that means:"}</div>${w.def?"":`<p class="ar">${w.ar}</p>`}<p class="mut" id="hn" style="margin-top:-6px;letter-spacing:.15em">Hint: ${hint(w.w)}</p><input id="ti" class="ti" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Type the word…" onkeydown="if(event.key==='Enter')tcheck()"><div class="row" style="margin-top:12px"><button class="btn" id="tb" onclick="tcheck()">Check</button></div><div id="fb"></div></div>`}
+  const w=T.wr[T.wi];
+  return `<div class="row sp"><span class="mut">Part 3 · Write your own</span><span class="mut">${T.wi+1}/3</span></div><div class="card" style="margin-top:12px"><div class="q">Write a sentence using “${w.w}” <span class="ar" dir="rtl" style="margin:0 6px;font-size:20px">${w.ar}</span></div>${w.def?`<p class="mut" style="margin-top:-6px">${w.def}.</p>`:""}<textarea id="ta" placeholder="Type a natural sentence… (Ctrl+Enter to check)" onkeydown="if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)){event.preventDefault();check()}"></textarea><div class="row" style="margin-top:12px"><button class="btn" id="cb" onclick="check()">Check</button></div><div id="fb"></div></div>`}
+function retry(){if(!T)return;if(T.ph==="mcq"){startTest();return}T.ti=0;T.ts=0;T.tw=0;T.lock=false;T.ty=shuf(T.ws,today()+(S.att=(S.att||0)+1)*31);render()}
+function pick(j){if(T.lock)return;const q=T.qs[T.i],ok=!!q.o[j].ok;T.lock=true;if(ok)T.sc++;
+  document.querySelectorAll(".opt").forEach(b=>{const k=+b.dataset.j;b.disabled=true;if(q.o[k].ok)b.classList.add("good");else if(k===j)b.classList.add("bad")});
+  if(!ok)document.getElementById("qc").classList.add("shake");
+  setTimeout(()=>{T.lock=false;T.i++;render()},ok?800:1800)}
+function hint(w){const L=w.replace(/[^a-z]/g,"").length,n=Math.min(1+(T.tw||0),L-1);let c=0;return w.split("").map(ch=>/[a-z]/.test(ch)?(c++<n?ch:"_"):ch===" "?"\u00a0":ch).join(" ")}
+function tcheck(){if(T.lock)return;const w=T.ty[T.ti],i=document.getElementById("ti"),a=i.value.trim().toLowerCase().replace(/\s+/g," "),fb=document.getElementById("fb");if(!a)return;
+  if(a===w.w){T.lock=true;i.disabled=true;document.getElementById("tb").disabled=true;if(!T.tw)T.ts++;
+    fb.innerHTML='<div class="fb good"></div>';fb.firstChild.textContent="Correct ✓";
+    setTimeout(()=>{T.lock=false;T.ti++;T.tw=0;render()},900);return}
+  T.tw=(T.tw||0)+1;
+  fb.innerHTML='<div class="fb bad"></div>';fb.firstChild.textContent="Not quite — try again. Here’s one more letter.";
+  document.getElementById("hn").textContent="Hint: "+hint(w.w);i.value="";i.focus()}
+function judge(s,w){const t=s.trim(),low=t.toLowerCase(),k=low.match(/[a-z]+/g)||[],ph=isPh(w.w);
+  const pm=ph?(w.pos==="verb"&&w.w.includes(" ")?new RegExp("\\b[a-z]+ "+w.w.split(" ").slice(1).join(" ")+"\\b"):new RegExp("\\b"+w.w+"\\b")):null;
+  if(!(ph?pm.test(low):k.some(x=>x.startsWith(stem(w.w)))))return `Include “${w.w}” in your sentence.`;
+  if(k.length<3)return "Good start — expand it to at least 3 words.";
+  const oth=ph?(low.replace(pm," ").match(/[a-z]+/g)||[]):k.filter(x=>!x.startsWith(stem(w.w))),cw=oth.filter(x=>!FW.includes(x));
+  if(!oth.some(x=>FW.includes(x))||new Set(cw).size<cw.length*0.6)return "Write a real sentence, not just random words (for example: “He was resilient.”).";
+  if([w.e1,w.e2].some(e=>e.toLowerCase()===low))return "That’s one of the examples — write your own.";
+  return null}
+const FW="the a an is are was were be been am to of in on at by from as if so and or but because when who which my your his her its our their he she it we they i you them me him us with for that this these those have has had do does did can could will would should not there very more most some many any all".split(" ");
+function check(){const w=T.wr[T.wi],s=document.getElementById("ta").value.trim(),fb=document.getElementById("fb"),btn=document.getElementById("cb");
+  const show=(c,m)=>{fb.innerHTML=`<div class="fb ${c}"></div>`;fb.firstChild.textContent=m};
+  const bad=m=>{show("bad",m);fb.parentNode.classList.remove("shake");void fb.offsetWidth;fb.parentNode.classList.add("shake");btn.disabled=false};
+  const e=judge(s,w);if(e){bad(e);return}
+  btn.disabled=true;show("good","Well done ✓");
+  setTimeout(()=>{T.wi++;if(T.wi>=3)finish();else render()},1200)}
+function finish(){const d=today(),l=S.done[S.done.length-1];
+  S.streak=l&&l.day===d-1?S.streak+1:1;
+  S.done.push({day:d,words:T.ws.map(x=>x.w),score:T.sc+T.ts});T.ws.forEach(x=>S.rev[x.w]={b:0,due:d+1});
+  T=null;S.vw=null;go("home");if(S.streak===5)setTimeout(fireBurst,350)}
+function fireBurst(){const o=document.createElement("div");o.className="fx";o.setAttribute("role","dialog");
+  let ps="";for(let i=0;i<24;i++){const a=Math.random()*6.28,r=90+Math.random()*130;ps+=`<i class="p" style="--dx:${Math.cos(a)*r|0}px;--dy:${Math.sin(a)*r-40|0}px;animation-delay:${(Math.random()*.4).toFixed(2)}s"></i>`}
+  o.innerHTML=ps+`<div class="big">🔥</div><h2 class="serif">5 days on fire!</h2><p>Five days in a row. Keep it burning.</p>`;
+  o.onclick=()=>o.remove();document.body.appendChild(o);setTimeout(()=>o.remove(),4200)}
+function startReview(){const d=dueList().slice(0,8);R={items:shuf(d,today()),i:0,sc:0,lock:false};go("review")}
+function review(){
+  if(!R)return home();
+  if(R.i>=R.items.length){S.revDay=today();return `<div class="card center pop"><h2 style="font-size:28px">Review complete</h2><p class="mut">${R.sc} of ${R.items.length} recalled. Words you missed will return tomorrow.</p><button class="btn ok" onclick="R=null;go('home')">Unlock today’s words →</button></div>`}
+  const w=ALL[R.items[R.i]],opts=shuf([w.w,...shuf(POOL.filter(x=>x!==w.w&&ALL[x].ar!==w.ar),R.i+today()).slice(0,3)],R.i*5+1);
+  return `<div class="row sp"><span class="mut">Quick review</span><span class="mut">${R.i+1}/${R.items.length}</span></div><div class="card" id="qc" style="margin-top:12px"><span class="tag">${w.pos}</span><div class="q">${w.def?w.def+".":"Which word means this?"}</div>${S.ar?`<p class="ar">${w.ar}</p>`:""}${opts.map(o=>`<button class="opt" onclick="rpick('${o}')">${o}</button>`).join("")}</div>`}
+function rpick(o){if(R.lock)return;R.lock=true;const w=R.items[R.i],ok=o===w,r=S.rev[w];
+  r.b=ok?Math.min(r.b+1,4):0;r.due=today()+(ok?INT[r.b]:1);if(ok)R.sc++;
+  document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(b.textContent===w)b.classList.add("good");else if(b.textContent===o)b.classList.add("bad")});
+  if(!ok)document.getElementById("qc").classList.add("shake");
+  setTimeout(()=>{R.lock=false;R.i++;render()},ok?700:1400)}
+function bankHTML(){const q=(ui.q||"").trim().toLowerCase();let any=false;
+  const out=S.done.map((d,i)=>{const ws=d.words.filter(x=>ALL[x]&&(!q||x.includes(q)||ALL[x].ar.includes(q)));if(!ws.length)return"";any=true;
+    return `<h3 class="serif" style="margin:${i?22:0}px 0 0;font-size:15px;color:var(--mut)">Day ${i+1}</h3>`+ws.map(x=>{const w=ALL[x],b=(S.rev[x]||{b:0}).b;return `<details><summary><span>${w.w} <span class="ipa" style="font-size:14px;font-weight:400">${w.ipa||""}</span> <span class="ar" dir="rtl" style="margin:0 8px;font-size:15px">${w.ar}</span></span><span class="tag">${["new","learning","learning","familiar","mastered"][b]}</span></summary><p class="mut" style="margin:8px 0 4px"><i>${w.pos}</i>${w.def?" · "+w.def+".":""}</p>${w.e1?`<div class="ex">${w.e1}</div><div class="ex">${w.e2}</div>`:""}<button class="ico" onclick="say('${w.w}')">🔊 Listen</button></details>`}).join("")}).join("");
+  return any?out:`<p class="mut center">No matching words.</p>`}
+function bank(){
+  if(!S.done.length)return `<div class="card center"><p class="mut">Words appear here once you’ve completed a day. Future words stay locked.</p></div>`;
+  return `<div class="card"><input id="bq" class="ti" placeholder="Search English or Arabic…" value="${esc(ui.q||"")}" oninput="ui.q=this.value;document.getElementById('bl').innerHTML=bankHTML()" style="margin-bottom:12px"><div id="bl">${bankHTML()}</div></div>`}
+
+// Settings: backup / restore / reset
+const bkJSON=()=>JSON.stringify({app:"lexi",v:1,saved:new Date().toISOString(),state:S});
+let setOn=false,armed=false;
+const prevBk=()=>{try{return localStorage.getItem("lexi_prev")}catch(e){return null}};
+function openSet(){setOn=true;armed=false;setPanel()}
+function closeSet(){setOn=false;armed=false;setPanel()}
+function note(m,c){const e=document.getElementById("sm");if(e){e.className="fb "+(c||"good");e.textContent=m}}
+function setPanel(){const el=document.getElementById("set");
+  if(!setOn){el.innerHTML="";return}
+  el.innerHTML=`<div class="ov" onclick="if(event.target===this)closeSet()"><div class="sheet"><div class="row sp"><h2 style="margin:0;font-size:22px">Settings</h2><button class="ico" onclick="closeSet()">✕</button></div>
+<h3>How it works</h3>
+<details><summary>A day, step by step</summary><p class="mut">Each day has 5 new words. Read all 5 cards, then pass the test: 10 multiple-choice questions, 5 words typed from memory, and 3 sentences of your own. When you finish, the day is locked in and the next 5 words unlock at your local midnight. If words are due for review, do that quick check first.</p></details>
+<details><summary>Streak</summary><p class="mut">Your streak goes up by 1 each day you complete the daily test. If you miss a whole day it shows 0, and starts again at 1 the next time you finish a day.</p></details>
+<details><summary>Word levels and review</summary><p class="mut">Every word you finish starts as <b>new</b> and is reviewed the next day. Each correct answer moves it up one level and the gap grows: 2, 4, 7, then 14 days. A wrong answer sends it back to new and it returns tomorrow. Levels: new → learning → familiar → mastered. Each review shows up to 8 words, the most overdue first.</p></details>
+<details><summary>What “Mastered” means</summary><p class="mut">A word is mastered when you recalled it correctly 4 times in a row across reviews. The Mastered number at the top counts those words. A single mistake moves the word back to new.</p></details>
+<details><summary>Test pass marks</summary><p class="mut">Part 1 needs 8 of 10. Part 2 needs 4 of 5, and a word only counts if you typed it without needing an extra hint letter. Part 3 checks that your sentence uses the word and reads like a real sentence. If you miss a mark you can retry that part or look at the words again.</p></details>
+<details><summary>Top numbers and word bank</summary><p class="mut"><b>Days done</b> is completed days, <b>Words</b> is every word you have learned, and the bar shows your progress through the course. The Word bank lists words from completed days only, with a search box. Future words stay hidden.</p></details>
+<details><summary>Pronunciation</summary><p class="mut">IPA shows American (US) pronunciation. Press Listen to hear the word in a US English voice from your device.</p></details>
+<details><summary>Your data</summary><p class="mut">Progress is stored on this device only. Save a backup file below before switching devices or clearing your browser.</p></details>
+<h3>Backup</h3><p class="mut" style="margin:0 0 10px">Save all your progress, words and reviews to a file you can keep.</p>
+<div class="row"><button class="btn" onclick="doBackup()">⬇ Save backup</button><button class="btn ghost" onclick="copyBackup()">Copy as text</button></div>
+<h3>Restore</h3><input type="file" id="bf" accept=".json,application/json" onchange="fileRestore(this)"><textarea id="bt" placeholder="…or paste backup text here" style="min-height:64px;margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button class="btn ghost" onclick="textRestore()">Restore from text</button>${prevBk()?`<button class="btn ghost" onclick="restorePrev()">Undo last restore / reset</button>`:""}</div>
+<h3>Danger zone</h3><button class="btn ghost" style="color:var(--bad);border-color:var(--bad)" onclick="resetAll()">${armed?"Tap again — delete everything":"Delete all progress"}</button><p class="mut" style="font-size:13px;margin:8px 0 0">A backup is saved first, so you can always bring it back.</p>
+<div id="sm"></div></div></div>`}
+async function doBackup(){const name="lexi-backup-"+new Date().toISOString().slice(0,10)+".json";
+  if(!window.claude){try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([bkJSON()],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();a.remove();note("Backup saved ✓");return true}catch(e){note("Couldn’t save the file — use “Copy as text” instead.","bad");return false}}
+  try{const d=await claude.use("downloads");if(!d){note("Saving files isn’t available here — use “Copy as text” instead.","bad");return false}
+    await d.save({filename:name,data:new Blob([bkJSON()],{type:"application/json"})});note("Backup saved ✓");return true}
+  catch(e){note(e&&e.code==="declined"?"Backup wasn’t saved.":"Couldn’t save the file — use “Copy as text” instead.","bad");return false}}
+async function copyBackup(){try{await navigator.clipboard.writeText(bkJSON());note("Copied ✓ Paste it somewhere safe.")}
+  catch(e){const t=document.getElementById("bt");t.value=bkJSON();t.select();note("Select all and copy the text above, then keep it somewhere safe.")}}
+function parseBk(t){let o;try{o=JSON.parse(t)}catch(e){return null}
+  const st=o&&o.app==="lexi"?o.state:null;return st&&Array.isArray(st.done)&&st.rev&&typeof st.rev==="object"&&st.done.every(d=>d&&Array.isArray(d.words)&&Number.isFinite(d.day))?st:null}
+function applyBk(st){try{localStorage.setItem("lexi_prev",bkJSON())}catch(e){}
+  const seen=S.seen;S=Object.assign(def(),st);S.level="B2";S.ar=true;S.seen=Math.max(seen,+S.seen||0);S.vw=null;T=R=null;reg();save();ui={v:"home",i:0};setOn=false;render();setPanel()}
+function fileRestore(i){const f=i.files[0];if(!f)return;f.text().then(t=>{const st=parseBk(t);st?applyBk(st):note("That doesn’t look like a Lexi backup.","bad")}).catch(()=>note("Couldn’t read that file.","bad"))}
+function textRestore(){const st=parseBk(document.getElementById("bt").value);st?applyBk(st):note("That doesn’t look like a Lexi backup.","bad")}
+function restorePrev(){const st=parseBk(prevBk()||"");st?applyBk(st):note("Nothing to undo.","bad")}
+async function resetAll(){
+  if(!armed){armed=true;setPanel();const ok=await doBackup();note(ok?"Backup saved. Tap the red button again to delete everything.":"No backup file was saved. Tap again to delete everything anyway (you can still undo from Settings).",ok?"good":"bad");return}
+  try{localStorage.setItem("lexi_prev",bkJSON())}catch(e){}
+  const seen=S.seen;S=def();S.level="B2";S.ar=true;S.seen=seen;T=R=null;ui={v:"home",i:0};setOn=false;armed=false;save();render();setPanel()}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&setOn)closeSet()});
+// Dev tools: open with #dev in the URL or press Shift+D
+let devOn=location.hash==="#dev";
+addEventListener("keydown",e=>{if(e.shiftKey&&e.key==="D"&&!/TEXTAREA/.test(e.target.tagName)){devOn=!devOn;devPanel()}});
+function devPanel(){document.getElementById("dev").innerHTML=devOn?`<div class="dev"><b>Dev tools</b> · simulated day offset: +${S.off}<div class="row" style="margin-top:10px"><button class="ico" onclick="S.off++;render()">⏩ Advance 1 day</button><button class="ico" onclick="if(window._dr){window._dr=0;S=def();S.level='B2';S.ar=true;T=R=null;go('home')}else{window._dr=1;this.textContent='Tap again to reset'}">Reset all</button></div></div>`:""}
+function tick(){const e=document.getElementById("cd");if(!e)return;if(!learnedToday()){render();return}const d=new Date(),mid=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d;e.textContent=Math.floor(mid/36e5)+"h "+Math.floor(mid%36e5/6e4)+"m"}
+setInterval(tick,20000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
+render();
+</script></body></html>
