@@ -73,7 +73,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .ver{font:600 11px/1 system-ui,sans-serif;color:var(--mut);margin-left:8px;letter-spacing:.04em;vertical-align:middle}
 .mini{border:1px solid var(--line);background:none;color:var(--mut);border-radius:99px;width:28px;height:28px;padding:0;margin-left:6px;font-size:13px;line-height:1;cursor:pointer;vertical-align:middle;flex:none}.mini:hover{border-color:var(--ok);color:var(--ok)}
 </style></head><body><main>
-<header><div class="logo serif" id="logo">Lexi<i>.</i><span class="ver" id="ver">v3 · 21 Dec</span></div><button class="gear" aria-label="Settings" onclick="openSet()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><div class="logo serif" id="logo">Lexi<i>.</i><span class="ver" id="ver">v4 · 25 Dec</span></div><button class="gear" aria-label="Settings" onclick="openSet()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div class="stats" id="stats"></div><nav id="nav"></nav><div id="app"></div><div id="dev"></div><div id="set"></div>
 </main>
 <script>
@@ -3711,7 +3711,8 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 const learnedToday=()=>{const l=S.done[S.done.length-1];return l&&l.day===today()};
 const dueList=()=>Object.keys(S.rev).filter(w=>ALL[w]&&S.rev[w].due<=today()).sort((a,b)=>S.rev[a].due-S.rev[b].due);
 const needReview=()=>dueList().length>0&&S.revDay!==today();
-const streak=()=>{const l=S.done[S.done.length-1];return l&&l.day>=today()-1?S.streak:0};
+const offDays=(a,b)=>{for(let x=a+1;x<b;x++){const w=(x+4)%7;if(w!==5&&w!==6)return false}return true};
+const streak=()=>{let n=0,next=today();for(let i=S.done.length-1;i>=0&&offDays(S.done[i].day,next);i--){n++;next=S.done[i].day}return n};
 const learnedWords=()=>S.done.flatMap(d=>d.words);
 let ui={v:"home",i:0},T=null,R=null;
 const app=()=>document.getElementById("app");
@@ -3742,7 +3743,7 @@ function learn(){
   if(!S.vw||S.vw.day!==today())S.vw={day:today(),seen:[]};
   if(!S.vw.seen.includes(ui.i))S.vw.seen.push(ui.i);save();
   const all=S.vw.seen.length===5,last=ui.i===4;
-  return `<div class="row sp" style="margin-bottom:14px"><span class="mut">Word ${ui.i+1} of 5</span><div class="dots">${ws.map((_,k)=>`<i class="${k===ui.i?"on":S.vw.seen.includes(k)?"s":""}"></i>`).join("")}</div></div><div class="card" style="perspective:800px">${wordHTML(ws[ui.i])}</div><div class="row sp" style="margin-top:16px"><button class="btn ghost" ${ui.i?"":"disabled"} onclick="ui.i--;render()">← Back</button>${last?`<button class="btn ok" ${all?"":"disabled"} onclick="startTest()">Start the test →</button>`:`<button class="btn" onclick="ui.i++;render()">Next →</button>`}</div>`;
+  return `<div class="row sp" style="margin-bottom:14px"><span class="mut">Word ${ui.i+1} of 5</span><div class="dots">${ws.map((_,k)=>`<i class="${k===ui.i?"on":S.vw.seen.includes(k)?"s":""}"></i>`).join("")}</div></div><div class="card" style="perspective:800px">${wordHTML(ws[ui.i])}</div><div class="row sp" style="margin-top:16px"><button class="btn ghost" ${ui.i?"":"disabled"} onclick="ui.i--;render()">← Back</button>${last?`<button class="btn ok" ${all?"":"disabled"} onclick="startTest()">${S.pass&&S.pass.n===S.done.length?"Continue to part "+(S.pass.p+1):"Start the test"} →</button>`:`<button class="btn" onclick="ui.i++;render()">Next →</button>`}</div>`;
 }
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function simW(a,b){let p=0;while(p<a.length&&p<b.length&&a[p]===b[p])p++;let s=0;while(s<a.length&&s<b.length&&a[a.length-1-s]===b[b.length-1-s])s++;return p*3+s*2+(a[0]===b[0]?2:0)-Math.abs(a.length-b.length)*.5}
@@ -3753,38 +3754,48 @@ function startTest(){const ws=lessons()[S.done.length],d=today()+(S.att=(S.att||
     const cand=p=>confusers(w,d*11+n*7+p,ws.map(y=>y.w));
     qs.push({k:w.e2?"blank":"ar2en",w,o:mix([{t:w.w,ok:1},...cand(1).map(x=>({t:x}))])});
     const cs=cand(2);qs.push(w.def&&cs.every(x=>ALL[x].def)?{k:"def",w,o:mix([{t:w.def+".",ok:1},...cs.map(x=>({t:ALL[x].def+"."}))])}:{k:"en2ar",w,o:mix([{t:w.ar,ok:1},...cs.map(x=>({t:ALL[x].ar}))])})});
-  T={ws,ph:"mcq",i:0,sc:0,qs:shuf(qs,d*7+1),ty:shuf(ws,d*5+3),ti:0,ts:0,tw:0,wr:shuf(ws,d*3+2).slice(0,5),wi:0,lock:false};go("test")}
+  T={ws,ph:"mcq",i:0,sc:0,qs:shuf(qs,d*7+1),ty:shuf(ws,d*5+3),ti:0,ts:0,tw:0,wr:shuf(ws,S.done.length*3+2).slice(0,5),wi:0,lock:false};
+  const p=S.pass;if(p&&p.n===S.done.length){T.ph=p.p===2?"write":"type";T.sc=p.sc;T.ts=p.ts||0;T.wi=p.wi||0}go("test")}
 function test(){
   if(!T)return home();
+  if(T.ph==="mcq"&&T.i>=T.qs.length&&T.sc>=9)S.pass={n:S.done.length,p:1,sc:T.sc,wi:0};
+  if(T.ph==="type"&&T.ti>=5&&T.ts>=4)S.pass={n:S.done.length,p:2,sc:T.sc,ts:T.ts,wi:0};
+  if(T.ph==="write"&&S.pass)S.pass.wi=T.wi;
   const N=T.qs.length,res=(h,ok,msg,nx)=>`<div class="card center"><h2 style="font-size:28px">${h}</h2><p class="mut">${ok?msg:"You need a higher score to continue. Take another look at the words and try again."}</p>${ok?`<button class="btn ok" onclick="${nx}">Continue →</button>`:`<div class="row" style="justify-content:center"><button class="btn" onclick="retry()">Try this part again</button><button class="btn ghost" onclick="T=null;go('learn')">Review the words</button></div>`}</div>`;
   if(T.ph==="mcq"){
     if(T.i>=N)return res(T.sc+"/"+N+" correct",T.sc>=9,"Solid. Next: type each word from its definition — no choices this time.","T.ph='type';render()");
     const q=T.qs[T.i];
     return `<div class="row sp"><span class="mut">Part 1 · Choose the answer</span><span class="mut">${T.i+1}/${N}</span></div><div class="card" id="qc" style="margin-top:12px"><div class="q">${q.k==="blank"?blank(q.w.e2,q.w.w):q.k==="ar2en"?"Which word means “"+esc(q.w.ar)+"”?":"What does “"+esc(q.w.w)+"” mean?"}</div>${q.o.map((o,j)=>`<button class="opt" ${q.k==="en2ar"?'dir="rtl" style="text-align:right"':""} data-j="${j}" ${T.lock?"disabled":""} onclick="pick(${j})">${esc(o.t)}</button>`).join("")}</div>`}
+  const back=`<p class="center"><button class="ico" onclick="T=null;go('learn')">Review the words</button></p>`;
   if(T.ph==="type"){
     if(T.ti>=5)return res(T.ts+"/5 typed correctly",T.ts>=4,"Now put five of the words to work in your own sentences.","T.ph='write';render()");
     const w=T.ty[T.ti];
-    return `<div class="row sp"><span class="mut">Part 2 · Type the word</span><span class="mut">${T.ti+1}/5</span></div><div class="card" style="margin-top:12px"><span class="tag">${w.pos}</span><div class="q">${w.def?w.def+".":"Type the English word that means:"}</div>${w.def?"":`<p class="ar">${w.ar}</p>`}<p class="mut" id="hn" style="margin-top:-6px;letter-spacing:.15em">Hint: ${hint(w.w)}</p><input id="ti" class="ti" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Type the word…" onkeydown="if(event.key==='Enter')tcheck()"><div class="row" style="margin-top:12px"><button class="btn" id="tb" onclick="tcheck()">Check</button></div><div id="fb"></div></div>`}
+    return `<div class="row sp"><span class="mut">Part 2 · Type the word</span><span class="mut">${T.ti+1}/5</span></div><div class="card" style="margin-top:12px"><span class="tag">${w.pos}</span><div class="q">${w.def?w.def+".":"Type the English word that means:"}</div>${w.def?"":`<p class="ar">${w.ar}</p>`}<p class="mut" id="hn" style="margin-top:-6px;letter-spacing:.15em">Hint: ${hint(w.w)}</p><input id="ti" class="ti" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Type the word…" onkeydown="if(event.key==='Enter')tcheck()"><div class="row" style="margin-top:12px"><button class="btn" id="tb" onclick="tcheck()">Check</button></div><div id="fb"></div></div>${back}`}
   const w=T.wr[T.wi];
-  return `<div class="row sp"><span class="mut">Part 3 · Write your own</span><span class="mut">${T.wi+1}/5</span></div><div class="card" style="margin-top:12px"><div class="q">Write a sentence using “${w.w}” <span class="ar" dir="rtl" style="margin:0 6px;font-size:20px">${w.ar}</span></div>${w.def?`<p class="mut" style="margin-top:-6px">${w.def}.</p>`:""}<textarea id="ta" placeholder="Type a natural sentence… (Ctrl+Enter to check)" onkeydown="if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)){event.preventDefault();check()}"></textarea><div class="row" style="margin-top:12px"><button class="btn" id="cb" onclick="check()">Check</button></div><div id="fb"></div></div>`}
+  return `<div class="row sp"><span class="mut">Part 3 · Write your own</span><span class="mut">${T.wi+1}/5</span></div><div class="card" style="margin-top:12px"><div class="q">Write a sentence using “${w.w}” <span class="ar" dir="rtl" style="margin:0 6px;font-size:20px">${w.ar}</span></div>${w.def?`<p class="mut" style="margin-top:-6px">${w.def}.</p>`:""}<textarea id="ta" placeholder="Type a natural sentence… (Ctrl+Enter to check)" onkeydown="if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)){event.preventDefault();check()}"></textarea><div class="row" style="margin-top:12px"><button class="btn" id="cb" onclick="check()">Check</button></div><div id="fb"></div></div>${back}`}
 function retry(){if(!T)return;if(T.ph==="mcq"){startTest();return}T.ti=0;T.ts=0;T.tw=0;T.lock=false;T.ty=shuf(T.ws,today()+(S.att=(S.att||0)+1)*31);render()}
 function pick(j){if(T.lock)return;const q=T.qs[T.i],ok=!!q.o[j].ok;T.lock=true;if(ok)T.sc++;
   document.querySelectorAll(".opt").forEach(b=>{const k=+b.dataset.j;b.disabled=true;if(q.o[k].ok)b.classList.add("good");else if(k===j)b.classList.add("bad")});
   if(!ok)document.getElementById("qc").classList.add("shake");
-  setTimeout(()=>{T.lock=false;T.i++;render()},ok?800:1800)}
+  const t=T;setTimeout(()=>{if(T!==t)return;T.lock=false;T.i++;render()},ok?800:1800)}
 function hint(w){const L=w.replace(/[^a-z]/g,"").length,n=Math.min((T.tw||0),L-1);let c=0;return w.split("").map(ch=>/[a-z]/.test(ch)?(c++<n?ch:"_"):ch===" "?"\u00a0":ch).join(" ")}
 function tcheck(){if(T.lock)return;const w=T.ty[T.ti],i=document.getElementById("ti"),a=i.value.trim().toLowerCase().replace(/\s+/g," "),fb=document.getElementById("fb");if(!a)return;
   if(a===w.w){T.lock=true;i.disabled=true;document.getElementById("tb").disabled=true;if(!T.tw)T.ts++;
     fb.innerHTML='<div class="fb good"></div>';fb.firstChild.textContent="Correct ✓";
-    setTimeout(()=>{T.lock=false;T.ti++;T.tw=0;render()},900);return}
+    const t=T;setTimeout(()=>{if(T!==t)return;T.lock=false;T.ti++;T.tw=0;render()},900);return}
   T.tw=(T.tw||0)+1;
   fb.innerHTML='<div class="fb bad"></div>';fb.firstChild.textContent="Not quite — try again. Here’s one more letter.";
   document.getElementById("hn").textContent="Hint: "+hint(w.w);i.value="";i.focus()}
+const IRR={arise:"arose|arisen",bear:"bore|borne",break:"broke|broken",bring:"brought",come:"came",do:"did|done|does",draw:"drew|drawn",fall:"fell|fallen",find:"found",get:"got|gotten",give:"gave|given",go:"went|gone|goes",grow:"grew|grown",hold:"held",lay:"laid",make:"made",meet:"met",pay:"paid",run:"ran",shrink:"shrank|shrunk",stand:"stood",strive:"strove|striven",take:"took|taken",undergo:"underwent|undergone",undertake:"undertook|undertaken",uphold:"upheld",withdraw:"withdrew|withdrawn",withstand:"withstood",overcome:"overcame",overtake:"overtook|overtaken"};
+function forms(v){const f=[v,v+"s",v+"es",v+"ed",v+"d",v+"ing",v+v.slice(-1)+"ed",v+v.slice(-1)+"ing"];if(v.endsWith("e"))f.push(v.slice(0,-1)+"ing");if(v.endsWith("y"))f.push(v.slice(0,-1)+"ies",v.slice(0,-1)+"ied");return f.join("|")+(IRR[v]?"|"+IRR[v]:"")}
 function judge(s,w){const t=s.trim(),low=t.toLowerCase(),k=low.match(/[a-z]+/g)||[],ph=isPh(w.w);
-  const pm=ph?(w.pos==="verb"&&w.w.includes(" ")?new RegExp("\\b[a-z]+ "+w.w.split(" ").slice(1).join(" ")+"\\b"):new RegExp("\\b"+w.w+"\\b")):null;
-  if(!(ph?pm.test(low):k.some(x=>x.startsWith(stem(w.w)))))return `Include “${w.w}” in your sentence.`;
+  const P=w.w.split(" "),verb=w.pos==="verb";let pm=null,hit;
+  if(ph&&verb)pm=new RegExp("\\b(?:"+forms(P[0])+")(?: [a-z']+){0,3}? "+P.slice(1).join(" ")+"\\b");
+  else if(ph)pm=new RegExp("\\b"+w.w+"(?:s|es)?\\b");
+  const own=x=>x.startsWith(stem(w.w))||(verb&&new RegExp("^(?:"+forms(w.w)+")$").test(x));
+  if(!(ph?pm.test(low):k.some(own)))return `Include “${w.w}” in your sentence.`;
   if(k.length<3)return "Good start — expand it to at least 3 words.";
-  const oth=ph?(low.replace(pm," ").match(/[a-z]+/g)||[]):k.filter(x=>!x.startsWith(stem(w.w))),cw=oth.filter(x=>!FW.includes(x));
+  const used=ph?new RegExp("^(?:"+forms(P[0])+"|"+P.slice(1).join("|")+")s?$"):null,oth=k.filter(x=>ph?!used.test(x):!own(x)),cw=oth.filter(x=>!FW.includes(x));
   if(!oth.some(x=>FW.includes(x))||new Set(cw).size<cw.length*0.6)return "Write a real sentence, not just random words (for example: “He was resilient.”).";
   const bare=x=>x.toLowerCase().replace(/[.!?]+$/,"");
   if([w.e1,w.e2].some(e=>bare(e)===bare(low)))return "That’s one of the examples — write your own.";
@@ -3813,19 +3824,19 @@ async function ltGrammar(s){
     return {ok:false,issue:m.message+(fix?" Try: “"+fix+"”.":"")}}
   catch(e){return null}}
 async function check(){const w=T.wr[T.wi],s=document.getElementById("ta").value.trim(),fb=document.getElementById("fb"),btn=document.getElementById("cb");
+  if(btn.disabled)return;
   const show=(c,m)=>{fb.innerHTML=`<div class="fb ${c}"></div>`;fb.firstChild.textContent=m};
   const bad=m=>{show("bad",m);fb.parentNode.classList.remove("shake");void fb.offsetWidth;fb.parentNode.classList.add("shake");btn.disabled=false};
   const e=judge(s,w)||gram(s);if(e){bad(e);return}
   btn.disabled=true;fb.textContent="Checking your grammar…";
   const full=s.charAt(0).toUpperCase()+s.slice(1)+(/[.!?]["”']?$/.test(s)?"":".");
-  const g=await aiGrammar(full,w)||await ltGrammar(full);if(!T||T.wr[T.wi]!==w)return;
+  const g=await aiGrammar(full,w)||await ltGrammar(full);if(!T||T.wr[T.wi]!==w||!btn.isConnected)return;
   if(g&&g.err){bad(g.err==="rate_limited"?"Too many checks — wait a few seconds and press Check again.":g.err==="not_granted"?"The grammar check needs your permission. Press Check again and allow it.":"I couldn’t check it just now — press Check again.");return}
   if(g&&!g.ok){bad("Grammar check: "+(g.issue||"there is a mistake in this sentence.")+" Fix it and try again.");return}
   btn.disabled=true;show("good",g?"Well done ✓":"Accepted, but grammar was NOT checked (no grammar checker is reachable here).");
-  setTimeout(()=>{T.wi++;if(T.wi>=5)finish();else render()},g?1200:3000)}
+  const t=T;setTimeout(()=>{if(T!==t||!btn.isConnected)return;T.wi++;if(T.wi>=5)finish();else render()},g?1200:3000)}
 function finish(){const d=today(),l=S.done[S.done.length-1];
-  S.streak=l&&l.day===d-1?S.streak+1:1;
-  S.done.push({day:d,words:T.ws.map(x=>x.w),score:T.sc+T.ts});T.ws.forEach(x=>S.rev[x.w]={b:0,due:d+1});
+  S.done.push({day:d,words:T.ws.map(x=>x.w),score:T.sc+T.ts});S.streak=streak();delete S.pass;T.ws.forEach(x=>S.rev[x.w]={b:0,due:d+1});
   T=null;S.vw=null;go("home");if(S.streak===5)setTimeout(fireBurst,350)}
 function fireBurst(){const o=document.createElement("div");o.className="fx";o.setAttribute("role","dialog");
   let ps="";for(let i=0;i<24;i++){const a=Math.random()*6.28,r=90+Math.random()*130;ps+=`<i class="p" style="--dx:${Math.cos(a)*r|0}px;--dy:${Math.sin(a)*r-40|0}px;animation-delay:${(Math.random()*.4).toFixed(2)}s"></i>`}
@@ -3844,7 +3855,7 @@ function rpick(o){if(R.lock)return;R.lock=true;const w=R.items[R.i],ok=o===w,r=S
   setTimeout(()=>{R.lock=false;R.i++;render()},ok?700:1400)}
 function bankHTML(){const q=(ui.q||"").trim().toLowerCase();let any=false;
   const out=S.done.map((d,i)=>{const ws=d.words.filter(x=>ALL[x]&&(!q||x.includes(q)||ALL[x].ar.includes(q)));if(!ws.length)return"";any=true;
-    return `<h3 class="serif" style="margin:${i?22:0}px 0 0;font-size:15px;color:var(--mut)">Day ${i+1}</h3>`+ws.map(x=>{const w=ALL[x],b=(S.rev[x]||{b:0}).b;return `<details><summary><span>${w.w} <span class="ipa" style="font-size:14px;font-weight:400">${w.ipa||""}</span> <span class="ar" dir="rtl" style="margin:0 8px;font-size:15px">${w.ar}</span></span><span class="tag">${["new","learning","learning","familiar","mastered"][b]}</span></summary><p class="mut" style="margin:8px 0 4px"><i>${w.pos}</i>${w.def?" · "+w.def+". "+spk(w.def):""}</p>${w.e1?`<div class="ex">${w.e1} ${spk(w.e1)}</div><div class="ex">${w.e2} ${spk(w.e2)}</div>`:""}<button class="ico" onclick="say('${w.w}')">🔊 Listen</button></details>`}).join("")}).join("");
+    return `<details${q?" open":""}><summary><span>Day ${i+1}</span><span class="mut">${ws.length} words ▾</span></summary><div style="padding-inline-start:12px">`+ws.map(x=>{const w=ALL[x],b=(S.rev[x]||{b:0}).b;return `<details><summary><span>${w.w} <span class="ipa" style="font-size:14px;font-weight:400">${w.ipa||""}</span> <span class="ar" dir="rtl" style="margin:0 8px;font-size:15px">${w.ar}</span></span><span class="tag">${["new","learning","learning","familiar","mastered"][b]}</span></summary><p class="mut" style="margin:8px 0 4px"><i>${w.pos}</i>${w.def?" · "+w.def+". "+spk(w.def):""}</p>${w.e1?`<div class="ex">${w.e1} ${spk(w.e1)}</div><div class="ex">${w.e2} ${spk(w.e2)}</div>`:""}<button class="ico" onclick="say('${w.w}')">🔊 Listen</button></details>`}).join("")+"</div></details>"}).join("");
   return any?out:`<p class="mut center">No matching words.</p>`}
 function bank(){
   if(!S.done.length)return `<div class="card center"><p class="mut">Words appear here once you’ve completed a day. Future words stay locked.</p></div>`;
@@ -3862,7 +3873,7 @@ function setPanel(){const el=document.getElementById("set");
   el.innerHTML=`<div class="ov" onclick="if(event.target===this)closeSet()"><div class="sheet"><div class="row sp"><h2 style="margin:0;font-size:22px">Settings</h2><button class="ico" onclick="closeSet()">✕</button></div>
 <details style="margin-top:12px"><summary>How it works <span class="mut">▾</span></summary>
 <details><summary>A day, step by step</summary><p class="mut">Each day has 5 new words. Read all 5 cards, then pass the test: 10 multiple-choice questions, 5 words typed from memory, and 3 sentences of your own. When you finish, the day is locked in and the next 5 words unlock at your local midnight. If words are due for review, do that quick check first.</p></details>
-<details><summary>Streak</summary><p class="mut">Your streak goes up by 1 each day you complete the daily test. If you miss a whole day it shows 0, and starts again at 1 the next time you finish a day.</p></details>
+<details><summary>Streak</summary><p class="mut">Your streak goes up by 1 each day you complete the daily test. Friday and Saturday are days off: skipping them keeps your streak. Missing any other whole day resets it.</p></details>
 <details><summary>Word levels and review</summary><p class="mut">Every word you finish starts as <b>new</b> and is reviewed the next day. Each correct answer moves it up one level and the gap grows: 2, 4, 7, then 14 days. A wrong answer sends it back to new and it returns tomorrow. Levels: new → learning → familiar → mastered. Each review shows up to 8 words, the most overdue first.</p></details>
 <details><summary>What “Mastered” means</summary><p class="mut">A word is mastered when you recalled it correctly 4 times in a row across reviews. The Mastered number at the top counts those words. A single mistake moves the word back to new.</p></details>
 <details><summary>Test pass marks</summary><p class="mut">Part 1 needs 8 of 10. Part 2 needs 4 of 5, and a word only counts if you typed it without needing an extra hint letter. Part 3 checks that your sentence uses the word and reads like a real sentence. If you miss a mark you can retry that part or look at the words again.</p></details>
@@ -3891,7 +3902,7 @@ function resetAll(){
 addEventListener("keydown",e=>{if(e.key==="Escape"&&setOn)closeSet()});
 // Dev tools: open with #dev in the URL or press Shift+D
 let devOn=location.hash==="#dev";
-addEventListener("keydown",e=>{if(e.shiftKey&&e.key==="D"&&!/TEXTAREA/.test(e.target.tagName)){devOn=!devOn;devPanel()}});
+addEventListener("keydown",e=>{if(e.shiftKey&&e.key==="D"&&!/TEXTAREA|INPUT/.test(e.target.tagName)){devOn=!devOn;devPanel()}});
 function devPanel(){document.getElementById("dev").innerHTML=devOn?`<div class="dev"><b>Dev tools</b> · simulated day offset: +${S.off}<div class="row" style="margin-top:10px"><button class="ico" onclick="S.off++;render()">⏩ Advance 1 day</button><button class="ico" onclick="if(window._dr){window._dr=0;S=def();S.level='B2';S.ar=true;T=R=null;go('home')}else{window._dr=1;this.textContent='Tap again to reset'}">Reset all</button></div></div>`:""}
 function tick(){const e=document.getElementById("cd");if(!e)return;if(!learnedToday()){render();return}const d=new Date(),mid=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d;e.textContent=Math.floor(mid/36e5)+"h "+Math.floor(mid%36e5/6e4)+"m"}
 setInterval(tick,20000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
